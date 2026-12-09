@@ -1,0 +1,124 @@
+// Jenkins Declarative Pipeline for a Node.js app
+// Copy this file to the ROOT of your repo as `Jenkinsfile` and create a "Multibranch Pipeline" job.
+// Same flow as the GitHub Actions guide: test -> security -> build + scan + push -> deploy.
+//
+// Plugins needed: Pipeline, Git, Docker Pipeline, Credentials Binding, SSH Agent
+// Agent needs: Docker installed, and the jenkins user in the `docker` group.
+
+pipeline {
+  agent any
+
+  options {
+    timestamps()
+    timeout(time: 30, unit: 'MINUTES')
+    disableConcurrentBuilds()
+    buildDiscarder(logRotator(numToKeepStr: '20'))
+  }
+
+  environment {
+    // ---- Change these for your project ----
+    REGISTRY   = 'ghcr.io'
+    IMAGE      = 'ghcr.io/your-github-user/my-node-app' // must be lowercase
+    APP_DOMAIN = 'app.example.com'
+    SSH_HOST   = '203.0.113.10'
+    SSH_USER   = 'deploy'
+    // ---------------------------------------
+    npm_config_cache = "${WORKSPACE}/.npm" // npm inside Docker cannot write to /.npm
+  }
+
+  stages {
+    // ---------- Stage 3: Build & Test ----------
+    stage('Test') {
+      agent {
+        docker {
+          image 'node:24-alpine'
+          reuseNode true // use the same workspace as the main agent
+        }
+      }
+      steps {
+        sh 'npm ci'
+        sh 'npm run lint'
+        sh 'npm run format:check'
+        sh 'npm test -- --coverage'
+      }
+      post {
+        always {
+          archiveArtifacts artifacts: 'coverage/**', allowEmptyArchive: true
+        }
+      }
+    }
+
+    // ---------- Stage 4: Security ----------
+    stage('Security') {
+      parallel {
+        stage('npm audit') {
+          agent {
+            docker {
+              image 'node:24-alpine'
+              reuseNode true
+            }
+          }
+          steps {
+            sh 'npm audit --audit-level=high'
+          }
+        }
+        stage('Gitleaks') {
+          agent {
+            docker {
+              image 'zricethezav/gitleaks:latest'
+              args '--entrypoint=' // Jenkins needs a shell, not the gitleaks entrypoint
+              reuseNode true
+            }
+          }
+          steps {
+            sh 'gitleaks git --verbose .'
+          }
+        }
+      }
+    }
+
+    // ---------- Stage 5: Package (build -> scan -> push) ----------
+    stage('Build & Push Image') {
+      when { branch 'main' }
+      steps {
+        sh 'docker build -t "$IMAGE:$GIT_COMMIT" .'
+        sh '''
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest \
+            image --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed "$IMAGE:$GIT_COMMIT"
+        '''
+        withCredentials([usernamePassword(credentialsId: 'registry-creds',
+                                          usernameVariable: 'REG_USER',
+                                          passwordVariable: 'REG_PASS')]) {
+          sh '''
+            echo "$REG_PASS" | docker login "$REGISTRY" -u "$REG_USER" --password-stdin
+            docker tag "$IMAGE:$GIT_COMMIT" "$IMAGE:latest"
+            docker push "$IMAGE:$GIT_COMMIT"
+            docker push "$IMAGE:latest"
+            docker logout "$REGISTRY"
+          '''
+        }
+      }
+    }
+
+    // ---------- Stage 6: Deploy ----------
+    stage('Deploy') {
+      when { branch 'main' }
+      steps {
+        // input message: 'Deploy to production?'   // uncomment for a manual approval gate
+        sshagent(credentials: ['deploy-ssh-key']) {
+          sh '''
+            ssh -o StrictHostKeyChecking=accept-new "$SSH_USER@$SSH_HOST" \
+              "cd ~/app && export IMAGE_TAG=$GIT_COMMIT && docker compose pull app && docker compose up -d app && docker image prune -f"
+          '''
+        }
+        sh 'curl -fsS --retry 5 --retry-delay 5 "https://$APP_DOMAIN/health"'
+      }
+    }
+  }
+
+  post {
+    success { echo "Pipeline passed for ${env.GIT_COMMIT}" }
+    failure { echo 'Pipeline failed. Open the red stage to see the log.' }
+    always  { sh 'docker image prune -f || true' }
+  }
+}

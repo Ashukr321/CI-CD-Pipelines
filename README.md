@@ -15,6 +15,14 @@
 - [Current Stable Tools for CI/CD](current-stable-cicd-tools/README.md): tools list by pipeline stage
 - [CI/CD Integration Guide](current-stable-cicd-tools/INTEGRATION_GUIDE.md): how they connect, with full configs for testing, security, Docker, deploy, Nginx/SSL, and monitoring
 
+## Same Pipeline on Other Platforms
+
+| Platform | Pipeline file | Guide |
+|----------|---------------|-------|
+| GitLab CI/CD | [`.gitlab-ci.yml`](gitlab-ci/.gitlab-ci.yml) | [English](gitlab-ci/README.md) · [Hinglish](gitlab-ci/README.hinglish.md) · [हिंदी](gitlab-ci/README.hi.md) |
+| Jenkins | [`Jenkinsfile`](Jenkins/Jenkinsfile) | [English](Jenkins/README.md) · [Hinglish](Jenkins/README.hinglish.md) · [हिंदी](Jenkins/README.hi.md) |
+| CircleCI | [`.circleci/config.yml`](circle-ci/.circleci/config.yml) | [English](circle-ci/README.md) · [Hinglish](circle-ci/README.hinglish.md) · [हिंदी](circle-ci/README.hi.md) |
+
 ## Resources
 
 | Diagram | Preview |

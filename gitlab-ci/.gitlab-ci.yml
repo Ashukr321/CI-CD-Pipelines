@@ -1,0 +1,110 @@
+# GitLab CI/CD pipeline for a Node.js app
+# Copy this file to the ROOT of your GitLab repo as `.gitlab-ci.yml`.
+# Same flow as the GitHub Actions guide: test -> security -> build -> scan -> deploy.
+
+stages:
+  - test
+  - security
+  - build
+  - scan
+  - deploy
+
+# Run pipelines only for merge requests and for the default branch (main).
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+# Every job uses this image unless it sets its own.
+default:
+  image: node:24-alpine
+
+variables:
+  # Built-in GitLab variable: registry.gitlab.com/<group>/<project>
+  IMAGE: $CI_REGISTRY_IMAGE
+
+# Free GitLab SAST scanner (Semgrep). Runs in the `test` stage.
+include:
+  - template: Jobs/SAST.gitlab-ci.yml
+
+# ---------- Stage: test (lint + format + unit tests) ----------
+test:
+  stage: test
+  cache:
+    key:
+      files: [package-lock.json]
+    paths: [.npm/]
+  script:
+    - npm ci --cache .npm --prefer-offline
+    - npm run lint
+    - npm run format:check
+    - npm test -- --coverage
+  artifacts:
+    when: always
+    paths: [coverage/]
+    expire_in: 7 days
+
+# ---------- Stage: security ----------
+npm-audit:
+  stage: security
+  script:
+    - npm audit --audit-level=high
+
+gitleaks:
+  stage: security
+  image:
+    name: zricethezav/gitleaks:latest
+    entrypoint: [""]
+  variables:
+    GIT_DEPTH: 0 # full history, so old leaked secrets are found too
+  script:
+    - gitleaks git --verbose .
+
+# ---------- Stage: build (Docker image -> GitLab Container Registry) ----------
+build:
+  stage: build
+  image: docker:27
+  services:
+    - docker:27-dind
+  variables:
+    DOCKER_TLS_CERTDIR: "/certs"
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+    - docker build -t "$IMAGE:$CI_COMMIT_SHA" .
+    - docker push "$IMAGE:$CI_COMMIT_SHA"
+
+# ---------- Stage: scan (Trivy checks the pushed image) ----------
+container-scan:
+  stage: scan
+  image:
+    name: aquasec/trivy:latest
+    entrypoint: [""]
+  variables:
+    TRIVY_USERNAME: $CI_REGISTRY_USER
+    TRIVY_PASSWORD: $CI_REGISTRY_PASSWORD
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - trivy image --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed "$IMAGE:$CI_COMMIT_SHA"
+
+# ---------- Stage: deploy (SSH to server + smoke test) ----------
+# Needs CI/CD variables: SSH_HOST, SSH_USER, SSH_PRIVATE_KEY (type: File), APP_DOMAIN
+deploy:
+  stage: deploy
+  image: alpine:3.20
+  environment:
+    name: production
+    url: https://$APP_DOMAIN
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      # when: manual   # uncomment to require a button click before deploy
+  before_script:
+    - apk add --no-cache openssh-client curl
+    - chmod 600 "$SSH_PRIVATE_KEY"
+  script:
+    - >
+      ssh -i "$SSH_PRIVATE_KEY" -o StrictHostKeyChecking=accept-new "$SSH_USER@$SSH_HOST"
+      "cd ~/app && export IMAGE_TAG=$CI_COMMIT_SHA && docker compose pull app && docker compose up -d app && docker image prune -f"
+    - curl -fsS --retry 5 --retry-delay 5 "https://$APP_DOMAIN/health"
