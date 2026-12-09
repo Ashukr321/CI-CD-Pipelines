@@ -54,6 +54,23 @@ describe("content", () => {
     expect(first.docs[0].source).toBe("README.md");
   });
 
+  it("links translations both ways and gives them short slugs", () => {
+    const en = getDoc("gitlab-ci");
+    expect(en?.lang).toBe("en");
+    expect(en?.translations).toEqual({ en: "gitlab-ci", hi: "gitlab-ci/hi", hinglish: "gitlab-ci/hinglish" });
+    expect(getDoc("gitlab-ci/hi")?.translations).toEqual(en?.translations);
+    expect(getDoc("gitlab-ci/hinglish")?.title).toBe("GitLab CI");
+  });
+
+  it("shows untranslated pages in every language, translations only in their own", async () => {
+    const { inLang } = await import("@/lib/lang");
+    const hindi = docs.filter((d) => inLang(d, "hi")).map((d) => d.slug);
+    expect(hindi).toContain("jenkins/hi");
+    expect(hindi).toContain("resources"); // English only, so it stays
+    expect(hindi).not.toContain("jenkins");
+    expect(hindi).not.toContain("jenkins/hinglish");
+  });
+
   it("never titles a doc 'Concept'", () => {
     expect(docs.filter((d) => d.title === "Concept")).toEqual([]);
   });

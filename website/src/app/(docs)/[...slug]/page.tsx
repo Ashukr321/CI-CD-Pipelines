@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ChevronRight, ExternalLink } from "lucide-react";
 import Markdown from "@/components/Markdown";
 import { assetUrl, docUrl, getCategories, getDoc, getDocs, getNeighbours, type Doc } from "@/lib/content";
+import { LANGS } from "@/lib/lang";
 import { SITE } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string[] }> };
@@ -43,7 +44,10 @@ export default async function DocPage({ params }: Props) {
   const category = getCategories().find((c) => c.slug === doc.categorySlug)!;
 
   return (
-    <article className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
+    <article
+      lang={LANGS.find((l) => l.code === doc.lang)?.htmlLang}
+      className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 lg:px-8"
+    >
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
         <Link href="/" className="hover:text-foreground">
           {SITE.shortName}

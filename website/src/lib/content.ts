@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { DEFAULT_LANG, inLang, parseLang, type Lang } from "./lang";
 import { CATEGORY_ORDER, IGNORED_IMAGES, SITE } from "./site";
 
 // Notes live one level above website/. Every page is prerendered, so these
@@ -58,6 +59,9 @@ export type Doc = {
   categorySlug: string;
   categoryTitle: string;
   group?: string;
+  lang: Lang;
+  /** Slugs of this page in each language it exists in, itself included. */
+  translations: Partial<Record<Lang, string>>;
   /** Images placed on the page that the body doesn't already show. */
   images: string[];
   visualizations: string[];
@@ -80,6 +84,8 @@ const ext = (p: string) => path.posix.extname(p).toLowerCase();
 const isImage = (p: string) => IMAGE_EXT.has(ext(p));
 const isAsset = (p: string) => isImage(p) || ext(p) === ".html";
 const isReadme = (p: string) => path.posix.basename(p).toLowerCase() === "readme.md";
+/** README.md or a translation of it (README.hi.md…): takes its folder's name. */
+const isReadmeLike = (p: string) => parseLang(path.posix.basename(p)).base.toLowerCase() === "readme";
 const stripNumber = (name: string) => name.replace(/^\d+[_\-\s.]+/, "");
 
 export function slugify(s: string): string {
@@ -164,7 +170,7 @@ function splitTitle(raw: string, file: string): { title: string; body: string } 
   const body = short ? lines.filter((_, i) => i !== h1Line).join("\n") : raw;
   const base = path.posix.basename(file).toLowerCase();
   let title: string;
-  if (base === "readme.md" || base === "concept.md") title = folderTitle(path.posix.dirname(file).replace(/^\.$/, ""));
+  if (isReadmeLike(file) || base === "concept.md") title = folderTitle(path.posix.dirname(file).replace(/^\.$/, ""));
   else if (short) title = h1!;
   else title = titleize(path.posix.basename(file, ".md"));
   return { title, body: body.trim() };
@@ -252,6 +258,8 @@ function load(): Content {
       categorySlug: cat.slug,
       categoryTitle: cat.title,
       group,
+      lang: parseLang(path.posix.basename(source)).lang,
+      translations: {},
       images: [],
       visualizations: [],
     };
@@ -278,14 +286,19 @@ function load(): Content {
         categorySlug: cat.slug,
         categoryTitle: cat.title,
         group: groups.length > 1 ? groups.slice(0, -1).join(" › ") : undefined,
+        lang: DEFAULT_LANG,
+        translations: {},
         images: dirAssets.filter(isImage),
         visualizations: [],
       });
     }
     for (const md of mds) {
+      const { lang } = parseLang(path.posix.basename(md));
       const slug = isReadme(md)
         ? slugParts.join("/")
-        : [...slugParts, slugify(path.posix.basename(md, ".md"))].join("/");
+        : isReadmeLike(md)
+          ? [...slugParts, lang].join("/") // README.hi.md → /folder/hi
+          : [...slugParts, slugify(path.posix.basename(md, ".md"))].join("/");
       cat.docs.push(makeDoc(md, cat, group, slug));
     }
     const subdirs = dirList.filter((d) => path.posix.dirname(d) === dir).sort();
@@ -309,6 +322,17 @@ function load(): Content {
   }
 
   for (const c of categories) docs.push(...c.docs);
+
+  // Link translations: same folder + same base name (README.md ↔ README.hi.md).
+  const sets = new Map<string, Doc[]>();
+  for (const d of docs) {
+    const key = ext(d.source) === ".md" ? `${d.dir}/${parseLang(path.posix.basename(d.source)).base.toLowerCase()}` : d.source;
+    sets.set(key, [...(sets.get(key) ?? []), d]);
+  }
+  for (const set of sets.values()) {
+    const translations = Object.fromEntries(set.map((d) => [d.lang, d.slug]));
+    for (const d of set) d.translations = translations;
+  }
 
   const bySlug = new Map(docs.map((d) => [d.slug, d]));
   const byPath = new Map<string, Doc>();
@@ -404,18 +428,25 @@ export function resolveImage(fromDir: string, src: string): string | undefined {
   return rel && content().assets.includes(rel) ? assetUrl(rel) : undefined;
 }
 
+/** Prev/next within the page's own language, the same list the sidebar shows. */
 export function getNeighbours(d: Doc): { prev?: Doc; next?: Doc } {
-  const all = content().docs;
+  const all = content().docs.filter((x) => inLang(x, d.lang));
   const i = all.indexOf(d);
   return { prev: all[i - 1], next: all[i + 1] };
 }
 
 /** Small, serialisable tree for the client sidebar and search. */
-export type NavItem = { slug: string; title: string; group?: string };
+export type NavItem = {
+  slug: string;
+  title: string;
+  group?: string;
+  lang: Lang;
+  translations: Partial<Record<Lang, string>>;
+};
 export type NavCategory = { slug: string; title: string; items: NavItem[] };
 export const getNav = (): NavCategory[] =>
   content().categories.map((c) => ({
     slug: c.slug,
     title: c.title,
-    items: c.docs.map((d) => ({ slug: d.slug, title: d.title, group: d.group })),
+    items: c.docs.map((d) => ({ slug: d.slug, title: d.title, group: d.group, lang: d.lang, translations: d.translations })),
   }));

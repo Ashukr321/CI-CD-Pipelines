@@ -6,6 +6,8 @@ import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { Infinity as InfinityIcon, PanelLeft, Search, X } from "lucide-react";
 import type { NavCategory } from "@/lib/content";
 import { SITE } from "@/lib/site";
+import { useLanguage } from "@/hooks/useLanguage";
+import LanguageSelect from "./LanguageSelect";
 import SidebarNav from "./SidebarNav";
 import SearchPalette from "./SearchPalette";
 import ThemeToggle from "./ThemeToggle";
@@ -30,6 +32,7 @@ export default function DocsShell({ nav, children }: { nav: NavCategory[]; child
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const mod = useSyncExternalStore(noop, modKey, () => "Ctrl");
+  const { lang, current, visibleNav } = useLanguage(nav);
 
   const toggleSidebar = useCallback(() => {
     if (window.matchMedia("(min-width: 1024px)").matches) setDesktopOpen((o) => !o);
@@ -76,7 +79,7 @@ export default function DocsShell({ nav, children }: { nav: NavCategory[]; child
             <Brand />
           </div>
           <div className="flex-1 overflow-y-auto px-2 py-3">
-            <SidebarNav nav={nav} pathname={pathname} />
+            <SidebarNav nav={visibleNav} pathname={pathname} />
           </div>
         </div>
       </aside>
@@ -109,7 +112,7 @@ export default function DocsShell({ nav, children }: { nav: NavCategory[]; child
             </button>
           </div>
           <div className="flex-1 overflow-y-auto px-2 py-3">
-            <SidebarNav nav={nav} pathname={pathname} onNavigate={closeMobile} />
+            <SidebarNav nav={visibleNav} pathname={pathname} onNavigate={closeMobile} />
           </div>
         </aside>
       </div>
@@ -129,7 +132,7 @@ export default function DocsShell({ nav, children }: { nav: NavCategory[]; child
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
-            className="flex h-8 w-full max-w-sm items-center gap-2 rounded-md border bg-muted/50 px-2.5 text-sm text-muted-foreground hover:bg-muted"
+            className="flex h-8 w-full min-w-0 max-w-sm items-center gap-2 rounded-md border bg-muted/50 px-2.5 text-sm text-muted-foreground hover:bg-muted"
           >
             <Search className="size-4 shrink-0" />
             <span className="flex-1 truncate text-left">Search topics…</span>
@@ -137,14 +140,15 @@ export default function DocsShell({ nav, children }: { nav: NavCategory[]; child
               {mod} K
             </kbd>
           </button>
-          <div className="ml-auto">
+          <div className="ml-auto flex items-center gap-1.5">
+            <LanguageSelect lang={lang} current={current} />
             <ThemeToggle />
           </div>
         </header>
         <main className="flex-1">{children}</main>
       </div>
 
-      <SearchPalette nav={nav} open={searchOpen} onOpenChange={setSearchOpen} />
+      <SearchPalette nav={visibleNav} open={searchOpen} onOpenChange={setSearchOpen} />
     </div>
   );
 }
