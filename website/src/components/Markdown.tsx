@@ -3,7 +3,9 @@ import { Children, isValidElement, type ReactNode } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
 import rehypeRaw from "rehype-raw";
 import remarkGfm from "remark-gfm";
-import { headingId, resolveImage, resolveLink } from "@/lib/content";
+import CodeBlock from "@/components/CodeBlock";
+import Diagram from "@/components/Diagram";
+import { headingId, resolveDiagram, resolveImage, resolveLink } from "@/lib/content";
 
 function textOf(node: ReactNode): string {
   return Children.toArray(node)
@@ -50,7 +52,12 @@ export default function Markdown({ body, dir }: { body: string; dir: string }) {
         </a>
       );
     },
+    // <picture> follows the OS theme for GitHub; here Diagram follows the site's theme toggle.
+    picture: ({ children }) => <>{children}</>,
+    source: () => null,
     img({ src, alt, title, width, height }) {
+      const diagram = typeof src === "string" ? resolveDiagram(dir, src) : undefined;
+      if (diagram) return <Diagram files={diagram} alt={alt ?? ""} links={diagram.light.includes("/mind-map-")} />;
       const url = typeof src === "string" ? resolveImage(dir, src) : undefined;
       if (!url) return alt ? <span>{alt}</span> : null;
       return (
@@ -59,6 +66,7 @@ export default function Markdown({ body, dir }: { body: string; dir: string }) {
         <img src={url} alt={alt ?? ""} title={title} width={width} height={height} loading="lazy" />
       );
     },
+    pre: ({ children }) => <CodeBlock>{children}</CodeBlock>,
     table({ children }) {
       return (
         <div className="my-6 overflow-x-auto">

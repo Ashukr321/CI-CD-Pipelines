@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import { SITE } from "@/lib/site";
+import { ZOOM } from "@/lib/zoom";
 import ServiceWorker from "@/components/ServiceWorker";
 import "./globals.css";
 
@@ -35,6 +36,9 @@ export const viewport: Viewport = {
 // Runs before paint so the saved theme never flashes. Dark is the default.
 const themeScript = `try{if(localStorage.getItem("theme")!=="light")document.documentElement.classList.add("dark")}catch(e){document.documentElement.classList.add("dark")}`;
 
+// Restores the saved zoom before paint. Anything that isn't a valid step is ignored.
+const zoomScript = `try{const z=Number(localStorage.getItem("zoom"));if(z>=${ZOOM.min}&&z<=${ZOOM.max}&&z%${ZOOM.step}===0)document.documentElement.style.setProperty("--zoom",z+"%")}catch(e){}`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
@@ -46,6 +50,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Script id="theme" strategy="beforeInteractive">
           {themeScript}
         </Script>
+        {/* Not next/script: it waits for a JS chunk, so the page paints first and then jumps. */}
+        <script id="zoom" dangerouslySetInnerHTML={{ __html: zoomScript }} />
         {children}
         <ServiceWorker />
       </body>
