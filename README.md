@@ -15,6 +15,10 @@
 - [Current Stable Tools for CI/CD](current-stable-cicd-tools/README.md): tools list by pipeline stage
 - [CI/CD Integration Guide](current-stable-cicd-tools/INTEGRATION_GUIDE.md): how they connect, with full configs for testing, security, Docker, deploy, Nginx/SSL, and monitoring
 
+## GitHub Actions Runners
+
+- Deep dive into runner architecture, types, and pricing: [English](github-runners/README.md) · [Hinglish](github-runners/README.hinglish.md) · [हिंदी](github-runners/README.hi.md)
+
 ## Same Pipeline on Other Platforms
 
 | Platform | Pipeline file | Guide |
@@ -28,6 +32,7 @@
 | Diagram | Preview |
 |---------|---------|
 | [CI/CD with GitHub Actions](resources/cicd_github_actions_flow.svg) | <img src="resources/cicd_github_actions_flow.svg" width="300"/> |
+| [GitHub Runner Architecture](resources/github_runner_architecture.svg) | <img src="resources/github_runner_architecture.svg" width="300"/> |
 | [CI/CD Tools Integration Flow](resources/cicd_tools_integration_flow.svg) | <img src="resources/cicd_tools_integration_flow.svg" width="300"/> |
 | [Dockerfile DevOps Flow](resources/dockerfile_devops_flow.svg) | <img src="resources/dockerfile_devops_flow.svg" width="300"/> |
 | [Domain to Docker Full Flow](resources/domain_to_docker_full_flow.svg) | <img src="resources/domain_to_docker_full_flow.svg" width="300"/> |

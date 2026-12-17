@@ -1,0 +1,47 @@
+<svg viewBox="0 0 900 560" role="img" aria-labelledby="t d" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">GitHub Actions runner architecture</title>
+  <desc id="d">A push starts a workflow in GitHub. The job queue matches runs-on labels to a GitHub-hosted or self-hosted runner. The runner opens an outbound HTTPS connection, runs the job, and sends logs back.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+  </defs>
+  <rect width="900" height="560" rx="14" fill="#0f172a"/>
+  <text x="450" y="36" text-anchor="middle" font-size="20" font-weight="700" fill="#f8fafc">GitHub Actions Runner Architecture</text>
+
+  <rect x="30" y="56" width="840" height="150" rx="12" fill="#1e1b4b" stroke="#818cf8"/>
+  <text x="50" y="82" font-size="14" font-weight="700" fill="#c7d2fe">GitHub cloud (control plane)</text>
+  <g fill="#312e81" stroke="#a5b4fc">
+    <rect x="50" y="98" width="180" height="84" rx="8"/><rect x="260" y="98" width="180" height="84" rx="8"/>
+    <rect x="470" y="98" width="180" height="84" rx="8"/><rect x="680" y="98" width="170" height="84" rx="8"/>
+  </g>
+  <g text-anchor="middle" font-size="15" font-weight="600" fill="#f8fafc">
+    <text x="140" y="132">1. Event</text><text x="350" y="132">2. Workflow engine</text><text x="560" y="132">3. Job queue</text><text x="765" y="132">Logs, artifacts</text>
+  </g>
+  <g text-anchor="middle" font-size="12" fill="#c7d2fe">
+    <text x="140" y="156">push, PR, schedule</text><text x="350" y="156">YAML split into jobs</text><text x="560" y="156">matches runs-on labels</text><text x="765" y="156">cache and job status</text>
+  </g>
+  <g stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M230 140H258"/><path d="M440 140H468"/>
+    <path d="M500 182V222H230V264"/><path d="M620 182V264" stroke-dasharray="6 4" marker-start="url(#a)"/><path d="M790 266V184"/>
+  </g>
+  <text x="244" y="240" font-size="12" fill="#cbd5e1">4a. new VM for the job</text>
+  <text x="610" y="240" text-anchor="end" font-size="12" fill="#cbd5e1">4b. runner long polls, HTTPS 443</text>
+  <text x="780" y="240" text-anchor="end" font-size="12" fill="#cbd5e1">6. send results</text>
+
+  <rect x="30" y="266" width="400" height="104" rx="12" fill="#052e2b" stroke="#34d399"/>
+  <text x="230" y="294" text-anchor="middle" font-size="15" font-weight="700" fill="#a7f3d0">GitHub-hosted runner</text>
+  <g text-anchor="middle" font-size="12.5" fill="#d1fae5"><text x="230" y="318">Clean machine for each job, deleted after it</text><text x="230" y="338">Standard, slim, larger, GPU</text><text x="230" y="358">You pay per minute (private repos)</text></g>
+
+  <rect x="470" y="266" width="400" height="104" rx="12" fill="#431407" stroke="#fb923c"/>
+  <text x="670" y="294" text-anchor="middle" font-size="15" font-weight="700" fill="#fed7aa">Self-hosted runner</text>
+  <g text-anchor="middle" font-size="12.5" fill="#ffedd5"><text x="670" y="318">Your VPS, office machine or Kubernetes pod</text><text x="670" y="338">No inbound port needed</text><text x="670" y="358">GitHub charges $0, you pay for the machine</text></g>
+
+  <g stroke="#94a3b8" stroke-width="2" marker-end="url(#a)"><path d="M230 370V406"/><path d="M670 370V406"/></g>
+  <rect x="30" y="408" width="840" height="124" rx="12" fill="#1e293b" stroke="#64748b"/>
+  <text x="50" y="434" font-size="14" font-weight="700" fill="#e2e8f0">5. Inside every runner (same open source app)</text>
+  <g fill="#334155" stroke="#94a3b8">
+    <rect x="50" y="448" width="230" height="66" rx="8"/><rect x="335" y="448" width="230" height="66" rx="8"/><rect x="620" y="448" width="230" height="66" rx="8"/>
+  </g>
+  <g text-anchor="middle" font-size="14" font-weight="600" fill="#f8fafc"><text x="165" y="476">Runner.Listener</text><text x="450" y="476">Runner.Worker</text><text x="735" y="476">Steps</text></g>
+  <g text-anchor="middle" font-size="12" fill="#cbd5e1"><text x="165" y="498">waits for a job</text><text x="450" y="498">one process per job</text><text x="735" y="498">run: shell, uses: action</text></g>
+  <g stroke="#94a3b8" stroke-width="2" marker-end="url(#a)"><path d="M280 481H333"/><path d="M565 481H618"/></g>
+</svg>

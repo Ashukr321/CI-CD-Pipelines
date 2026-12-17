@@ -26,6 +26,7 @@ export const SITE = {
 // Unlisted folders are still picked up, after these, sorted by name.
 export const CATEGORY_ORDER: { dir: string; title: string }[] = [
   { dir: "current-stable-cicd-tools", title: "Tools" },
+  { dir: "github-runners", title: "GitHub Runners" },
   { dir: "gitlab-ci", title: "GitLab CI" },
   { dir: "Jenkins", title: "Jenkins" },
   { dir: "circle-ci", title: "CircleCI" },
