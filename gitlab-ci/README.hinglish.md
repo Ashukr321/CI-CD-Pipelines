@@ -36,6 +36,14 @@ Kuch install karne ki zarurat nahi. GitLab.com free me shared **runners** deta h
 
 ## 3. Pipeline kaise chalti hai
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/gitlab-pipeline-dark.svg">
+  <img src="../diagrams/svg/gitlab-pipeline-light.svg" alt="GitLab pipeline: test aur security har MR aur main pe; build, scan aur deploy sirf main pe">
+</picture>
+
+<details>
+<summary>Text version</summary>
+
 ```
 push / merge request
         │
@@ -47,6 +55,8 @@ push / merge request
    └─────────┘   └──────────┘   └───────┘   └──────┘   └────────┘
    (har MR aur main pe)          (sirf main branch pe)
 ```
+
+</details>
 
 - **Merge request** pe: sirf `test` aur `security` chalte hain. Isse pata chalta hai ki code merge karne layak hai ya nahi.
 - **main** pe: saare stages chalte hain aur app live ho jaata hai.

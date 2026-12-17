@@ -81,6 +81,24 @@ describe("content", () => {
     expect(missing).toEqual([]);
   });
 
+  it("has a light and a dark SVG for every diagram, and uses every diagram", () => {
+    const used = new Set<string>();
+    for (const d of docs)
+      for (const [, name] of d.body.matchAll(/diagrams\/svg\/([\w-]+)-(?:light|dark)\.svg/g)) {
+        used.add(name);
+        const pair = ["light", "dark"].map((t) => `diagrams/svg/${name}-${t}.svg`);
+        expect(getPageImages(d), `${name} on ${d.source}`).toEqual(expect.arrayContaining(pair));
+      }
+    const sources = fs.readdirSync(path.join(CONTENT_ROOT, "diagrams")).filter((f) => f.endsWith(".json"));
+    expect([...used].sort()).toEqual(sources.map((f) => path.basename(f, ".json")).sort());
+  });
+
+  it.each(["light", "dark"])("links every page from the %s mind map", (theme) => {
+    const svg = fs.readFileSync(path.join(CONTENT_ROOT, `diagrams/svg/mind-map-${theme}.svg`), "utf8");
+    const links = new Set([...svg.matchAll(/<a href="\/([^"]+)"/g)].map((m) => m[1]));
+    expect([...links].sort()).toEqual(docs.map((d) => d.slug).sort());
+  });
+
   it("gives an image-only folder its own page", () => {
     const page = getDoc("resources");
     expect(page?.source).toBe("resources");

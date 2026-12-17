@@ -1,13 +1,15 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import Diagram from "@/components/Diagram";
 import HomeCategories from "@/components/HomeCategories";
-import { docUrl, getCategories, getDocs, getNav } from "@/lib/content";
+import { docUrl, getCategories, getDocs, getNav, resolveDiagram } from "@/lib/content";
 import { DEFAULT_LANG, inLang } from "@/lib/lang";
 import { SITE } from "@/lib/site";
 
 export default function Home() {
   const categories = getCategories();
   const docs = getDocs();
+  const map = resolveDiagram("", "diagrams/svg/mind-map-light.svg");
   // A translated page is the same topic, so count topics in one language.
   const topics = docs.filter((d) => inLang(d, DEFAULT_LANG)).length;
 
@@ -28,6 +30,8 @@ export default function Home() {
           </Link>
         )}
       </section>
+
+      {map && <Diagram files={map} alt="Mind map of every section" links />}
 
       <HomeCategories nav={getNav()} />
     </div>

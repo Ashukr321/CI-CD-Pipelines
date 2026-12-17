@@ -11,6 +11,7 @@ import LanguageSelect from "./LanguageSelect";
 import SidebarNav from "./SidebarNav";
 import SearchPalette from "./SearchPalette";
 import ThemeToggle from "./ThemeToggle";
+import ZoomControls from "./ZoomControls";
 
 const noop = () => () => {};
 const modKey = () => (/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘" : "Ctrl");
@@ -142,10 +143,11 @@ export default function DocsShell({ nav, children }: { nav: NavCategory[]; child
           </button>
           <div className="ml-auto flex items-center gap-1.5">
             <LanguageSelect lang={lang} current={current} />
+            <ZoomControls />
             <ThemeToggle />
           </div>
         </header>
-        <main className="flex-1">{children}</main>
+        <main className="flex-1 [zoom:var(--zoom,100%)]">{children}</main>
       </div>
 
       <SearchPalette nav={visibleNav} open={searchOpen} onOpenChange={setSearchOpen} />

@@ -42,6 +42,14 @@ Jenkins को एक **रोबोट कर्मचारी** समझि�
 
 ## 3. Pipeline कैसे चलती है
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/jenkins-pipeline-dark.svg">
+  <img src="../diagrams/svg/jenkins-pipeline-light.svg" alt="Jenkins pipeline: git push webhook controller तक जाता है, agent हर branch पर Test और Security चलाता है, फिर सिर्फ़ main पर Build & Push और Deploy">
+</picture>
+
+<details>
+<summary>टेक्स्ट रूप</summary>
+
 ```
 git push ──webhook──► Jenkins controller ──► agent Jenkinsfile चलाता है
                                               │
@@ -52,6 +60,8 @@ git push ──webhook──► Jenkins controller ──► agent Jenkinsfile �
    └──────┘   └────────────────────┘   └──────────────────┘   └────────┘
    (हर branch पर)                      (सिर्फ़ main branch पर)
 ```
+
+</details>
 
 अगर कोई stage fail हुआ, तो Jenkins रुक जाता है और build को लाल (red) दिखाता है। आगे के stages नहीं चलते।
 

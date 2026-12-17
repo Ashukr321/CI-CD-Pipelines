@@ -10,6 +10,8 @@ export const CONTENT_ROOT = process.env.CONTENT_DIR
   : path.join(/*turbopackIgnore: true*/ process.cwd(), "..");
 
 const SKIP_DIRS = new Set(["website", "node_modules", ".git", ".claude"]);
+/** Theme-paired diagrams the notes link to: served as assets, but not a section of their own. */
+const DIAGRAM_DIR = "diagrams";
 const IMAGE_EXT = new Set([".svg", ".png", ".jpg", ".jpeg", ".webp", ".gif"]);
 
 export const MIME: Record<string, string> = {
@@ -104,6 +106,22 @@ export function headingId(text: string): string {
     .toLowerCase()
     .replace(/[^\p{L}\p{M}\p{N}\s_-]/gu, "")
     .replace(/\s/g, "-");
+}
+
+export type Heading = { id: string; text: string; level: 2 | 3 };
+
+/** The h2/h3 sections of a note, with the same ids Markdown gives them. */
+export function getHeadings(body: string): Heading[] {
+  const out: Heading[] = [];
+  let fence = false;
+  for (const line of body.split("\n")) {
+    if (/^\s*(```|~~~)/.test(line)) fence = !fence;
+    const m = !fence && /^(#{2,3})\s+(.+?)\s*#*\s*$/.exec(line);
+    if (!m) continue;
+    const text = m[2].replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/[*`]/g, "");
+    out.push({ id: headingId(text), text, level: m[1].length as 2 | 3 });
+  }
+  return out;
 }
 
 function titleize(name: string): string {
@@ -216,7 +234,7 @@ const isExternal = (ref: string) => /^([a-z][a-z0-9+.-]*:|\/\/)/i.test(ref);
 
 function imageRefs(body: string, dir: string, files: Set<string>): string[] {
   const out: string[] = [];
-  const re = /!\[[^\]]*\]\(\s*<?([^)\s>]+)>?[^)]*\)|<img\b[^>]*?\bsrc\s*=\s*["']([^"']+)["']/gi;
+  const re = /!\[[^\]]*\]\(\s*<?([^)\s>]+)>?[^)]*\)|<(?:img|source)\b[^>]*?\bsrc(?:set)?\s*=\s*["']([^"']+)["']/gi;
   for (const m of body.matchAll(re)) {
     const ref = m[1] ?? m[2];
     if (isExternal(ref)) continue;
@@ -234,7 +252,7 @@ function load(): Content {
 
   const topDirs = fs
     .readdirSync(/*turbopackIgnore: true*/ CONTENT_ROOT, { withFileTypes: true })
-    .filter((e) => e.isDirectory() && !SKIP_DIRS.has(e.name) && !e.name.startsWith("."))
+    .filter((e) => e.isDirectory() && !SKIP_DIRS.has(e.name) && e.name !== DIAGRAM_DIR && !e.name.startsWith("."))
     .map((e) => e.name)
     .sort((a, b) => {
       const ia = CATEGORY_ORDER.findIndex((c) => c.dir === a);
@@ -426,6 +444,18 @@ export function resolveImage(fromDir: string, src: string): string | undefined {
   if (isExternal(src)) return src;
   const rel = resolveRef(fromDir, src);
   return rel && content().assets.includes(rel) ? assetUrl(rel) : undefined;
+}
+
+export type Diagram = { light: string; dark: string; width: number; height: number };
+
+/** The light/dark pair a diagram image belongs to, or undefined for any other image. */
+export function resolveDiagram(fromDir: string, src: string): Diagram | undefined {
+  const light = isExternal(src) ? null : resolveRef(fromDir, src);
+  if (!light?.startsWith(`${DIAGRAM_DIR}/`) || !light.endsWith("-light.svg")) return undefined;
+  const dark = light.replace(/-light\.svg$/, "-dark.svg");
+  const size = /<svg\b[^>]*? width="(\d+)" height="(\d+)"/.exec(readAsset(light)?.toString("utf8") ?? "");
+  if (!size || !content().assets.includes(dark)) return undefined;
+  return { light: assetUrl(light), dark: assetUrl(dark), width: Number(size[1]), height: Number(size[2]) };
 }
 
 /** Prev/next within the page's own language, the same list the sidebar shows. */

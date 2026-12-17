@@ -30,6 +30,7 @@ export const CATEGORY_ORDER: { dir: string; title: string }[] = [
   { dir: "gitlab-ci", title: "GitLab CI" },
   { dir: "Jenkins", title: "Jenkins" },
   { dir: "circle-ci", title: "CircleCI" },
+  { dir: "interview-questions", title: "Interview Questions" },
   { dir: "resources", title: "Resources" },
 ];
 

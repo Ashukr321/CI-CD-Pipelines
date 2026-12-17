@@ -1,0 +1,22 @@
+{
+  "type": "lifecycle",
+  "title": "Typical Node.js pipeline stack",
+  "mainPath": ["git", "npm", "trivy", "docker", "vps", "nginx", "monitor"],
+  "states": [
+    { "id": "git", "type": "start", "label": "Git", "sublabel": "GitHub Actions" },
+    { "id": "npm", "type": "active", "label": "npm ci", "sublabel": "Jest + ESLint" },
+    { "id": "trivy", "type": "active", "label": "Trivy" },
+    { "id": "docker", "type": "active", "label": "Docker", "sublabel": "GHCR / Docker Hub" },
+    { "id": "vps", "type": "active", "label": "VPS", "sublabel": "Docker Compose / PM2" },
+    { "id": "nginx", "type": "active", "label": "Nginx", "sublabel": "+ Certbot" },
+    { "id": "monitor", "type": "success", "label": "Grafana", "sublabel": "/ Uptime Kuma" }
+  ],
+  "transitions": [
+    { "from": "git", "to": "npm" },
+    { "from": "npm", "to": "trivy" },
+    { "from": "trivy", "to": "docker" },
+    { "from": "docker", "to": "vps" },
+    { "from": "vps", "to": "nginx" },
+    { "from": "nginx", "to": "monitor" }
+  ]
+}

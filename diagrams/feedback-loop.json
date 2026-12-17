@@ -1,0 +1,6 @@
+{
+  "type": "circle",
+  "title": "CI/CD feedback loop",
+  "note": "alert, fix, push again",
+  "steps": ["Code", "Source", "Build & Test", "Security", "Package", "Deploy", "Serve", "Monitor"]
+}

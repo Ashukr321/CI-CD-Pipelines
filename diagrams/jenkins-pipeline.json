@@ -1,0 +1,22 @@
+{
+  "type": "lifecycle",
+  "title": "Jenkins pipeline",
+  "mainPath": ["push", "controller", "agent", "test", "security", "build", "deploy"],
+  "states": [
+    { "id": "push", "type": "start", "label": "git push" },
+    { "id": "controller", "type": "active", "label": "Jenkins", "sublabel": "controller" },
+    { "id": "agent", "type": "active", "label": "agent", "sublabel": "runs Jenkinsfile" },
+    { "id": "test", "type": "active", "label": "Test", "sublabel": "lint, jest", "tag": "every branch" },
+    { "id": "security", "type": "active", "label": "Security", "sublabel": "npm audit + gitleaks", "tag": "parallel, every branch" },
+    { "id": "build", "type": "active", "label": "Build & Push", "sublabel": "docker, trivy, push", "tag": "main only" },
+    { "id": "deploy", "type": "success", "label": "Deploy", "sublabel": "ssh + curl", "tag": "main only" }
+  ],
+  "transitions": [
+    { "from": "push", "to": "controller", "label": "webhook" },
+    { "from": "controller", "to": "agent" },
+    { "from": "agent", "to": "test" },
+    { "from": "test", "to": "security" },
+    { "from": "security", "to": "build" },
+    { "from": "build", "to": "deploy" }
+  ]
+}

@@ -110,6 +110,16 @@ Widely used, actively maintained tools across each stage of a CI/CD pipeline.
 
 ## Typical Node.js Pipeline Stack
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/nodejs-stack-dark.svg">
+  <img src="../diagrams/svg/nodejs-stack-light.svg" alt="Typical Node.js stack: Git and GitHub Actions, npm ci with Jest and ESLint, Trivy, Docker, VPS, Nginx with Certbot, then Grafana or Uptime Kuma">
+</picture>
+
+<details>
+<summary>Text version</summary>
+
 ```
 Git → GitHub Actions → npm ci + Jest + ESLint → Trivy → Docker → GHCR/Docker Hub → VPS (Docker Compose / PM2) → Nginx + Certbot → Grafana/Uptime Kuma
 ```
+
+</details>

@@ -37,6 +37,8 @@
 
 html {
   color-scheme: light;
+  /* Clears the sticky navbar. Not scroll-margin on headings: page zoom would scale that. */
+  scroll-padding-top: 4.5rem;
 }
 html.dark {
   color-scheme: dark;
@@ -51,10 +53,23 @@ body {
   border-color: var(--border);
 }
 
+/* Sidebar only: dotted, in a stronger colour because 1px dots vanish in --border */
+aside {
+  --border: #a3a3a3;
+}
+.dark aside {
+  --border: #525252;
+}
+aside,
+aside * {
+  border-style: dotted;
+}
+
 /* Markdown: links and inline code in the accent colour, quiet table borders */
 .prose {
   --tw-prose-links: var(--accent);
   --tw-prose-invert-links: var(--accent);
+  overflow-wrap: break-word;
 }
 .prose :where(a) {
   text-decoration: none;
@@ -72,14 +87,47 @@ body {
   padding: 0.1rem 0.35rem;
   font-weight: 500;
 }
-.prose :where(h2, h3, h4) {
-  scroll-margin-top: 4.5rem;
-}
 .prose :where(table) {
   margin: 0;
 }
 .prose :where(p[align="center"]) {
   text-align: center;
+}
+
+/* Interview questions: a details whose summary is the question's heading */
+.prose details:has(> summary > h3) {
+  margin: 0.75rem 0;
+  border-width: 1px;
+  border-radius: 0.5rem;
+  padding: 0 1rem;
+}
+.prose summary:has(> h3) {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+.prose summary:has(> h3)::-webkit-details-marker {
+  display: none;
+}
+.prose summary:has(> h3)::after {
+  content: "";
+  flex-shrink: 0;
+  margin-left: auto;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: solid var(--muted-foreground);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.prose details[open] > summary:has(> h3)::after {
+  transform: rotate(-135deg);
+}
+.prose summary > h3 {
+  margin: 0;
+  font-size: 1rem;
 }
 
 /* cmdk palette */

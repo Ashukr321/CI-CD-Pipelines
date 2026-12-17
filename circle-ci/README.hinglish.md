@@ -43,6 +43,14 @@ Isko **kitchen kiraye pe lene** jaisa samjho: recipe aap laate ho (`config.yml`)
 
 ## 3. Pipeline kaise chalti hai
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/circleci-workflow-dark.svg">
+  <img src="../diagrams/svg/circleci-workflow-light.svg" alt="CircleCI workflow: test, audit aur gitleaks har branch pe parallel chalte hain; phir build, Approve aur deploy sirf main pe">
+</picture>
+
+<details>
+<summary>Text version</summary>
+
 ```
                  ┌──────────┐
             ┌──► │   test   │ ──┐
@@ -53,6 +61,8 @@ Isko **kitchen kiraye pe lene** jaisa samjho: recipe aap laate ho (`config.yml`)
                  └──────────┘        push)
    (har branch pe, parallel me)      (sirf main branch pe)
 ```
+
+</details>
 
 - `test`, `audit` aur `gitleaks` **ek saath** start hote hain, isliye result jaldi milta hai.
 - `build` teeno ka wait karta hai (`requires`).
