@@ -97,18 +97,12 @@ workflows:
       - build:
           requires: [test, audit, gitleaks]
           context: [ghcr]
-          filters:
-            branches:
-              only: main
+          filters: pipeline.git.branch == "main"
       - approve-deploy: # manual "Approve" button; delete this job (and the requires below) for auto deploy
           type: approval
           requires: [build]
-          filters:
-            branches:
-              only: main
+          filters: pipeline.git.branch == "main"
       - deploy:
           requires: [approve-deploy]
           context: [production]
-          filters:
-            branches:
-              only: main
+          filters: pipeline.git.branch == "main"
