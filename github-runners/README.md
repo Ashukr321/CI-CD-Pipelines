@@ -287,4 +287,6 @@ jobs:
 - [ ] Self-hosted runners are used only in private repos
 - [ ] Self-hosted runs as a service, as a non-root user, on its own machine
 
+**Practice:** [Interview questions with answers](INTERVIEW_QUESTIONS.md)
+
 **Official docs:** [Runner pricing](https://docs.github.com/en/billing/reference/actions-runner-pricing) · [Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions) · [Hosted runners](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) · [Self-hosted runners](https://docs.github.com/en/actions/reference/runners/self-hosted-runners) · [Limits](https://docs.github.com/en/actions/reference/limits) · [Secure use](https://docs.github.com/en/actions/reference/security/secure-use)
