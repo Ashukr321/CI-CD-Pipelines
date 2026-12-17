@@ -23,15 +23,15 @@
       "color": "messagebus",
       "link": "/gitlab-ci",
       "pages": { "English": "/gitlab-ci", "Hinglish": "/gitlab-ci/hinglish", "हिंदी": "/gitlab-ci/hi" }
-    }
-  ],
-  "right": [
+    },
     {
       "label": "Jenkins",
       "color": "security",
       "link": "/jenkins",
       "pages": { "English": "/jenkins", "Hinglish": "/jenkins/hinglish", "हिंदी": "/jenkins/hi" }
-    },
+    }
+  ],
+  "right": [
     {
       "label": "CircleCI",
       "color": "backend",
@@ -39,13 +39,33 @@
       "pages": { "English": "/circle-ci", "Hinglish": "/circle-ci/hinglish", "हिंदी": "/circle-ci/hi" }
     },
     {
-      "label": "Interview Questions",
+      "label": "Runners Q&A",
       "color": "frontend",
       "link": "/interview-questions/github-runners",
       "pages": {
         "English": "/interview-questions/github-runners",
         "Hinglish": "/interview-questions/github-runners-hinglish",
         "हिंदी": "/interview-questions/github-runners-hi"
+      }
+    },
+    {
+      "label": "GitLab CI Q&A",
+      "color": "messagebus",
+      "link": "/interview-questions/gitlab-ci",
+      "pages": {
+        "English": "/interview-questions/gitlab-ci",
+        "Hinglish": "/interview-questions/gitlab-ci-hinglish",
+        "हिंदी": "/interview-questions/gitlab-ci-hi"
+      }
+    },
+    {
+      "label": "CircleCI Q&A",
+      "color": "backend",
+      "link": "/interview-questions/circle-ci",
+      "pages": {
+        "English": "/interview-questions/circle-ci",
+        "Hinglish": "/interview-questions/circle-ci-hinglish",
+        "हिंदी": "/interview-questions/circle-ci-hi"
       }
     },
     { "label": "Resources", "color": "database", "link": "/resources", "pages": {} }

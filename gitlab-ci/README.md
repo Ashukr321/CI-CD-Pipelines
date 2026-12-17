@@ -183,3 +183,7 @@ Want a manual approve button before deploy? Uncomment `when: manual`.
 - [ ] Server has Docker, `~/app/docker-compose.yml` points to the GitLab image
 - [ ] Deploy token login done on the server (private projects)
 - [ ] First push to `main` is green, and `/health` answers
+
+---
+
+**Practice:** [Interview questions with answers](../interview-questions/gitlab-ci.md)

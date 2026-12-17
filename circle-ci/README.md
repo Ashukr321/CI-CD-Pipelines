@@ -201,3 +201,7 @@ Want auto-deploy without a click? Delete the `approve-deploy` job and change `de
 - [ ] Server ready, `docker-compose.yml` uses the same image
 - [ ] `main` requires CircleCI checks on GitHub
 - [ ] First push to `main` is green, approval clicked, and `/health` answers
+
+---
+
+**Practice:** [Interview questions with answers](../interview-questions/circle-ci.md)

@@ -201,3 +201,7 @@ Bina click ke auto-deploy chahiye? `approve-deploy` job hata do aur `deploy` me 
 - [ ] Server ready hai, `docker-compose.yml` same image use karta hai
 - [ ] GitHub pe `main` ke liye CircleCI checks required hain
 - [ ] `main` pe pehla push green hai, approval click hua, aur `/health` jawab deta hai
+
+---
+
+**Practice:** [Interview questions aur answers](../interview-questions/circle-ci.hinglish.md)

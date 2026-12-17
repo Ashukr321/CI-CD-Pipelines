@@ -22,7 +22,7 @@
 - **GitLab CI:** [English](gitlab-ci/README.md) · [Hinglish](gitlab-ci/README.hinglish.md) · [हिंदी](gitlab-ci/README.hi.md)
 - **Jenkins:** [English](Jenkins/README.md) · [Hinglish](Jenkins/README.hinglish.md) · [हिंदी](Jenkins/README.hi.md)
 - **CircleCI:** [English](circle-ci/README.md) · [Hinglish](circle-ci/README.hinglish.md) · [हिंदी](circle-ci/README.hi.md)
-- **Interview Questions:** [English](interview-questions/github-runners.md) · [Hinglish](interview-questions/github-runners.hinglish.md) · [हिंदी](interview-questions/github-runners.hi.md)
+- **Interview Questions:** GitHub Runners: [English](interview-questions/github-runners.md) · [Hinglish](interview-questions/github-runners.hinglish.md) · [हिंदी](interview-questions/github-runners.hi.md); GitLab CI: [English](interview-questions/gitlab-ci.md) · [Hinglish](interview-questions/gitlab-ci.hinglish.md) · [हिंदी](interview-questions/gitlab-ci.hi.md); CircleCI: [English](interview-questions/circle-ci.md) · [Hinglish](interview-questions/circle-ci.hinglish.md) · [हिंदी](interview-questions/circle-ci.hi.md)
 - **[Resources](resources)**
 
 ## Tools
@@ -44,7 +44,11 @@
 
 ## Interview Questions
 
-- GitHub Runners, scenario-based with answers: [English](interview-questions/github-runners.md) · [Hinglish](interview-questions/github-runners.hinglish.md) · [हिंदी](interview-questions/github-runners.hi.md)
+Scenario-based, with answers:
+
+- GitHub Runners: [English](interview-questions/github-runners.md) · [Hinglish](interview-questions/github-runners.hinglish.md) · [हिंदी](interview-questions/github-runners.hi.md)
+- GitLab CI: [English](interview-questions/gitlab-ci.md) · [Hinglish](interview-questions/gitlab-ci.hinglish.md) · [हिंदी](interview-questions/gitlab-ci.hi.md)
+- CircleCI: [English](interview-questions/circle-ci.md) · [Hinglish](interview-questions/circle-ci.hinglish.md) · [हिंदी](interview-questions/circle-ci.hi.md)
 
 ## Resources
 

@@ -183,3 +183,7 @@ Deploy se pehle manual approve button chahiye? `when: manual` ko uncomment kar d
 - [ ] Server pe Docker hai, `~/app/docker-compose.yml` GitLab image ko point karta hai
 - [ ] Server pe deploy token se login ho gaya (private projects ke liye)
 - [ ] `main` pe pehla push green hai aur `/health` jawab deta hai
+
+---
+
+**Practice:** [Interview questions aur answers](../interview-questions/gitlab-ci.hinglish.md)

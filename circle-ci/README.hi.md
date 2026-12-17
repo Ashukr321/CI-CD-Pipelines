@@ -201,3 +201,7 @@ vm:    machine: image: ubuntu-2404:current      # Docker वाली पूर�
 - [ ] सर्वर तैयार है, `docker-compose.yml` वही image इस्तेमाल करता है
 - [ ] GitHub पर `main` के लिए CircleCI checks ज़रूरी हैं
 - [ ] `main` पर पहला push green है, approval क्लिक हुआ, और `/health` जवाब देता है
+
+---
+
+**अभ्यास:** [Interview questions और जवाब](../interview-questions/circle-ci.hi.md)
