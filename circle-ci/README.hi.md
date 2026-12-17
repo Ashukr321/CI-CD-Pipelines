@@ -146,7 +146,7 @@ vm:    machine: image: ubuntu-2404:current      # Docker वाली पूर�
 - build:
     requires: [test, audit, gitleaks]   # सारे checks का इंतज़ार
     context: [ghcr]                     # registry secrets दें
-    filters: { branches: { only: main } }
+    filters: pipeline.git.branch == "main"
 - approve-deploy:
     type: approval                      # क्लिक के लिए रुको
 - deploy:
@@ -184,7 +184,7 @@ vm:    machine: image: ubuntu-2404:current      # Docker वाली पूर�
 | `actions/cache` / `setup-node cache` | `restore_cache` / `save_cache` |
 | `actions/upload-artifact` | `store_artifacts` |
 | `needs: [test]` | `requires: [test]` |
-| `if: github.ref == 'refs/heads/main'` | `filters: branches: only: main` |
+| `if: github.ref == 'refs/heads/main'` | `filters: pipeline.git.branch == "main"` |
 | Secrets & variables | Contexts / Project env vars |
 | `environment` reviewers | `type: approval` job |
 | `${{ github.sha }}` | `$CIRCLE_SHA1` |
@@ -201,3 +201,7 @@ vm:    machine: image: ubuntu-2404:current      # Docker वाली पूर�
 - [ ] सर्वर तैयार है, `docker-compose.yml` वही image इस्तेमाल करता है
 - [ ] GitHub पर `main` के लिए CircleCI checks ज़रूरी हैं
 - [ ] `main` पर पहला push green है, approval क्लिक हुआ, और `/health` जवाब देता है
+
+---
+
+**अभ्यास:** [Interview questions और जवाब](../interview-questions/circle-ci.hi.md)

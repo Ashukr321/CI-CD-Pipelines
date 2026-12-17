@@ -146,7 +146,7 @@ vm:    machine: image: ubuntu-2404:current      # Docker wali poori VM
 - build:
     requires: [test, audit, gitleaks]   # saare checks ka wait
     context: [ghcr]                     # registry secrets do
-    filters: { branches: { only: main } }
+    filters: pipeline.git.branch == "main"
 - approve-deploy:
     type: approval                      # click ke liye ruko
 - deploy:
@@ -184,7 +184,7 @@ Bina click ke auto-deploy chahiye? `approve-deploy` job hata do aur `deploy` me 
 | `actions/cache` / `setup-node cache` | `restore_cache` / `save_cache` |
 | `actions/upload-artifact` | `store_artifacts` |
 | `needs: [test]` | `requires: [test]` |
-| `if: github.ref == 'refs/heads/main'` | `filters: branches: only: main` |
+| `if: github.ref == 'refs/heads/main'` | `filters: pipeline.git.branch == "main"` |
 | Secrets & variables | Contexts / Project env vars |
 | `environment` reviewers | `type: approval` job |
 | `${{ github.sha }}` | `$CIRCLE_SHA1` |
@@ -201,3 +201,7 @@ Bina click ke auto-deploy chahiye? `approve-deploy` job hata do aur `deploy` me 
 - [ ] Server ready hai, `docker-compose.yml` same image use karta hai
 - [ ] GitHub pe `main` ke liye CircleCI checks required hain
 - [ ] `main` pe pehla push green hai, approval click hua, aur `/health` jawab deta hai
+
+---
+
+**Practice:** [Interview questions aur answers](../interview-questions/circle-ci.hinglish.md)

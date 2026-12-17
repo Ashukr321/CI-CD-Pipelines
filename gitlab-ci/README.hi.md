@@ -183,3 +183,7 @@ Deploy से पहले manual approve बटन चाहिए? `when: manu
 - [ ] सर्वर पर Docker है, `~/app/docker-compose.yml` GitLab image की ओर इशारा करता है
 - [ ] सर्वर पर deploy token से login हो गया (private projects के लिए)
 - [ ] `main` पर पहला push green है और `/health` जवाब देता है
+
+---
+
+**अभ्यास:** [Interview questions और जवाब](../interview-questions/gitlab-ci.hi.md)

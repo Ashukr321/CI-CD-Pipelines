@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Made with Archify (Apache-2.0), see LICENSE and NOTICE in this folder. -->
-<svg viewBox="0 0 1164 666" role="img" lang="en" aria-labelledby="archify-diagram-title" data-preset="classic" data-quality-profile="standard" data-quality-gates="advisory" data-node-ui="" data-reader-fit="intrinsic-height" data-reader-min-text="7.5" data-reader-primary-text="14" xmlns="http://www.w3.org/2000/svg" width="1164" height="666" data-theme="dark" data-archify-bake="static">
+<svg viewBox="0 0 1164 834" role="img" lang="en" aria-labelledby="archify-diagram-title" data-preset="classic" data-quality-profile="standard" data-quality-gates="advisory" data-node-ui="" data-reader-fit="intrinsic-height" data-reader-min-text="7.5" data-reader-primary-text="14" xmlns="http://www.w3.org/2000/svg" width="1164" height="834" data-theme="dark" data-archify-bake="static">
         <title id="archify-diagram-title">CI/CD Pipelines</title>
         <style>
 svg { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Noto Sans Mono CJK SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', monospace; }
@@ -27,7 +27,7 @@ svg[data-preset="classic"][data-theme="dark"] [data-edge-from] { stroke-linecap:
 svg [data-node-id] > .c-mask { fill-opacity: 1; }
 a:is(:hover, :focus-visible) rect { stroke-width: 3; }
 a { outline: none; }
-</style><rect class="archify-bake-background" x="0" y="0" width="1164" height="666" fill="#020617"/>
+</style><rect class="archify-bake-background" x="0" y="0" width="1164" height="834" fill="#020617"/>
         <defs>
           <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
             <polygon points="0 0, 10 3.5, 0 7" class="m-default" />
@@ -66,8 +66,8 @@ svg[data-node-ui][data-preset="blueprint"] :is([data-graph-role="structural-fram
 svg[data-node-ui][data-preset="editorial"] :is([data-graph-role="structural-frame-label-mask"], g[data-edge-from] > rect.c-mask, .phase-chip) { rx: 3px; }</style>
         <rect width="100%" height="100%" fill="url(#grid)" />
         <g>
-          <path d="M 492 306 L 470 306 Q 462 306 462 298 L 462 160 Q 462 152 454 152 L 432 152" fill="none" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="root" d="M 492 306 L 470 306 Q 462 306 462 298 L 462 160 Q 462 152 454 152 L 432 152" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path d="M 492 384 L 476 384 Q 468 384 468 376 L 468 160 Q 468 152 460 152 L 432 152" fill="none" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="root" d="M 492 384 L 476 384 Q 468 384 468 376 L 468 160 Q 468 152 460 152 L 432 152" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g>
           <path d="M 276 142 L 254 142 Q 246 142 246 134 L 246 104 Q 246 96 238 96 L 216 96" fill="none" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
@@ -82,8 +82,8 @@ svg[data-node-ui][data-preset="editorial"] :is([data-graph-role="structural-fram
           <path data-edge-from="left0" d="M 276 162 L 254 162 Q 246 162 246 170 L 246 200 Q 246 208 238 208 L 216 208" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g>
-          <path d="M 492 320 L 432 320" fill="none" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="root" d="M 492 320 L 432 320" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path d="M 492 397.3333333333333 L 470 397.3333333333333 Q 462 397.3333333333333 462 389.3333333333333 L 462 328 Q 462 320 454 320 L 432 320" fill="none" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="root" d="M 492 397.3333333333333 L 470 397.3333333333333 Q 462 397.3333333333333 462 389.3333333333333 L 462 328 Q 462 320 454 320 L 432 320" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g>
           <path d="M 276 310 L 254 310 Q 246 310 246 302 L 246 272 Q 246 264 238 264 L 216 264" fill="none" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
@@ -98,8 +98,8 @@ svg[data-node-ui][data-preset="editorial"] :is([data-graph-role="structural-fram
           <path data-edge-from="left1" d="M 276 330 L 254 330 Q 246 330 246 338 L 246 368 Q 246 376 238 376 L 216 376" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g>
-          <path d="M 492 334 L 470 334 Q 462 334 462 342 L 462 480 Q 462 488 454 488 L 432 488" fill="none" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="root" d="M 492 334 L 470 334 Q 462 334 462 342 L 462 480 Q 462 488 454 488 L 432 488" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path d="M 492 410.6666666666667 L 470 410.6666666666667 Q 462 410.6666666666667 462 418.6666666666667 L 462 480 Q 462 488 454 488 L 432 488" fill="none" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="root" d="M 492 410.6666666666667 L 470 410.6666666666667 Q 462 410.6666666666667 462 418.6666666666667 L 462 480 Q 462 488 454 488 L 432 488" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g>
           <path d="M 276 478 L 254 478 Q 246 478 246 470 L 246 440 Q 246 432 238 432 L 216 432" fill="none" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
@@ -114,8 +114,24 @@ svg[data-node-ui][data-preset="editorial"] :is([data-graph-role="structural-fram
           <path data-edge-from="left2" d="M 276 498 L 254 498 Q 246 498 246 506 L 246 536 Q 246 544 238 544 L 216 544" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g>
-          <path d="M 672 300 L 688 300 Q 696 300 696 292 L 696 132 Q 696 124 704 124 L 732 124" fill="none" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="root" d="M 672 300 L 688 300 Q 696 300 696 292 L 696 132 Q 696 124 704 124 L 732 124" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path d="M 492 424 L 476 424 Q 468 424 468 432 L 468 648 Q 468 656 460 656 L 432 656" fill="none" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="root" d="M 492 424 L 476 424 Q 468 424 468 432 L 468 648 Q 468 656 460 656 L 432 656" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g>
+          <path d="M 276 646 L 254 646 Q 246 646 246 638 L 246 608 Q 246 600 238 600 L 216 600" fill="none" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="left3" d="M 276 646 L 254 646 Q 246 646 246 638 L 246 608 Q 246 600 238 600 L 216 600" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g>
+          <path d="M 276 656 L 216 656" fill="none" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="left3" d="M 276 656 L 216 656" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g>
+          <path d="M 276 666 L 254 666 Q 246 666 246 674 L 246 704 Q 246 712 238 712 L 216 712" fill="none" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="left3" d="M 276 666 L 254 666 Q 246 666 246 674 L 246 704 Q 246 712 238 712 L 216 712" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g>
+          <path d="M 672 384 L 688 384 Q 696 384 696 376 L 696 132 Q 696 124 704 124 L 732 124" fill="none" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="root" d="M 672 384 L 688 384 Q 696 384 696 376 L 696 132 Q 696 124 704 124 L 732 124" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g>
           <path d="M 888 114 L 910 114 Q 918 114 918 106 L 918 76 Q 918 68 926 68 L 948 68" fill="none" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
@@ -130,8 +146,8 @@ svg[data-node-ui][data-preset="editorial"] :is([data-graph-role="structural-fram
           <path data-edge-from="right0" d="M 888 134 L 910 134 Q 918 134 918 142 L 918 172 Q 918 180 926 180 L 948 180" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g>
-          <path d="M 672 313.3333333333333 L 694 313.3333333333333 Q 702 313.3333333333333 702 305.3333333333333 L 702 300 Q 702 292 710 292 L 732 292" fill="none" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="root" d="M 672 313.3333333333333 L 694 313.3333333333333 Q 702 313.3333333333333 702 305.3333333333333 L 702 300 Q 702 292 710 292 L 732 292" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path d="M 672 394 L 694 394 Q 702 394 702 386 L 702 300 Q 702 292 710 292 L 732 292" fill="none" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="root" d="M 672 394 L 694 394 Q 702 394 702 386 L 702 300 Q 702 292 710 292 L 732 292" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g>
           <path d="M 888 282 L 910 282 Q 918 282 918 274 L 918 244 Q 918 236 926 236 L 948 236" fill="none" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
@@ -146,8 +162,8 @@ svg[data-node-ui][data-preset="editorial"] :is([data-graph-role="structural-fram
           <path data-edge-from="right1" d="M 888 302 L 910 302 Q 918 302 918 310 L 918 340 Q 918 348 926 348 L 948 348" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g>
-          <path d="M 672 326.6666666666667 L 694 326.6666666666667 Q 702 326.6666666666667 702 334.6666666666667 L 702 452 Q 702 460 710 460 L 732 460" fill="none" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="root" d="M 672 326.6666666666667 L 694 326.6666666666667 Q 702 326.6666666666667 702 334.6666666666667 L 702 452 Q 702 460 710 460 L 732 460" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path d="M 672 404 L 694 404 Q 702 404 702 412 L 702 452 Q 702 460 710 460 L 732 460" fill="none" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="root" d="M 672 404 L 694 404 Q 702 404 702 412 L 702 452 Q 702 460 710 460 L 732 460" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g>
           <path d="M 888 450 L 910 450 Q 918 450 918 442 L 918 412 Q 918 404 926 404 L 948 404" fill="none" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
@@ -162,13 +178,29 @@ svg[data-node-ui][data-preset="editorial"] :is([data-graph-role="structural-fram
           <path data-edge-from="right2" d="M 888 470 L 910 470 Q 918 470 918 478 L 918 508 Q 918 516 926 516 L 948 516" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g>
-          <path d="M 672 340 L 688 340 Q 696 340 696 348 L 696 564 Q 696 572 704 572 L 732 572" fill="none" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="root" d="M 672 340 L 688 340 Q 696 340 696 348 L 696 564 Q 696 572 704 572 L 732 572" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path d="M 672 414 L 688 414 Q 696 414 696 422 L 696 620 Q 696 628 704 628 L 732 628" fill="none" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="root" d="M 672 414 L 688 414 Q 696 414 696 422 L 696 620 Q 696 628 704 628 L 732 628" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g>
+          <path d="M 888 618 L 910 618 Q 918 618 918 610 L 918 580 Q 918 572 926 572 L 948 572" fill="none" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="right3" d="M 888 618 L 910 618 Q 918 618 918 610 L 918 580 Q 918 572 926 572 L 948 572" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g>
+          <path d="M 888 628 L 948 628" fill="none" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="right3" d="M 888 628 L 948 628" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g>
+          <path d="M 888 638 L 910 638 Q 918 638 918 646 L 918 676 Q 918 684 926 684 L 948 684" fill="none" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="right3" d="M 888 638 L 910 638 Q 918 638 918 646 L 918 676 Q 918 684 926 684 L 948 684" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g>
+          <path d="M 672 424 L 700 424 Q 708 424 708 432 L 708 732 Q 708 740 716 740 L 732 740" fill="none" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="root" d="M 672 424 L 700 424 Q 708 424 708 432 L 708 732 Q 708 740 716 740 L 732 740" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g id="node-root" data-node-id="root">
-          <rect x="492" y="284" width="180" height="72" rx="8" class="c-mask"/>
-          <rect x="492" y="284" width="180" height="72" rx="8" class="c-frontend" stroke-width="1.5"/>
-          <text x="582" y="324" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">CI/CD Pipelines</text>
+          <rect x="492" y="368" width="180" height="72" rx="8" class="c-mask"/>
+          <rect x="492" y="368" width="180" height="72" rx="8" class="c-frontend" stroke-width="1.5"/>
+          <text x="582" y="408" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">CI/CD Pipelines</text>
         </g>
         <a href="/current-stable-cicd-tools" target="_top" aria-label="Tools"><g id="node-left0" data-node-id="left0">
           <rect x="276" y="126" width="156" height="52" rx="8" class="c-mask"/>
@@ -230,70 +262,110 @@ svg[data-node-ui][data-preset="editorial"] :is([data-graph-role="structural-fram
           <rect x="40" y="524" width="176" height="40" rx="8" class="c-external" stroke-width="1.5"/>
           <text x="128" y="548" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">हिंदी</text>
         </g></a>
-        <a href="/jenkins" target="_top" aria-label="Jenkins"><g id="node-right0" data-node-id="right0">
-          <rect x="732" y="98" width="156" height="52" rx="8" class="c-mask"/>
-          <rect x="732" y="98" width="156" height="52" rx="8" class="c-security" stroke-width="1.5"/>
-          <text x="810" y="128" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Jenkins</text>
+        <a href="/jenkins" target="_top" aria-label="Jenkins"><g id="node-left3" data-node-id="left3">
+          <rect x="276" y="630" width="156" height="52" rx="8" class="c-mask"/>
+          <rect x="276" y="630" width="156" height="52" rx="8" class="c-security" stroke-width="1.5"/>
+          <text x="354" y="660" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Jenkins</text>
         </g></a>
-        <a href="/jenkins" target="_top" aria-label="Jenkins: English"><g id="node-right0-0" data-node-id="right0-0">
+        <a href="/jenkins" target="_top" aria-label="Jenkins: English"><g id="node-left3-0" data-node-id="left3-0">
+          <rect x="40" y="580" width="176" height="40" rx="8" class="c-mask"/>
+          <rect x="40" y="580" width="176" height="40" rx="8" class="c-external" stroke-width="1.5"/>
+          <text x="128" y="604" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">English</text>
+        </g></a>
+        <a href="/jenkins/hinglish" target="_top" aria-label="Jenkins: Hinglish"><g id="node-left3-1" data-node-id="left3-1">
+          <rect x="40" y="636" width="176" height="40" rx="8" class="c-mask"/>
+          <rect x="40" y="636" width="176" height="40" rx="8" class="c-external" stroke-width="1.5"/>
+          <text x="128" y="660" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Hinglish</text>
+        </g></a>
+        <a href="/jenkins/hi" target="_top" aria-label="Jenkins: हिंदी"><g id="node-left3-2" data-node-id="left3-2">
+          <rect x="40" y="692" width="176" height="40" rx="8" class="c-mask"/>
+          <rect x="40" y="692" width="176" height="40" rx="8" class="c-external" stroke-width="1.5"/>
+          <text x="128" y="716" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">हिंदी</text>
+        </g></a>
+        <a href="/circle-ci" target="_top" aria-label="CircleCI"><g id="node-right0" data-node-id="right0">
+          <rect x="732" y="98" width="156" height="52" rx="8" class="c-mask"/>
+          <rect x="732" y="98" width="156" height="52" rx="8" class="c-backend" stroke-width="1.5"/>
+          <text x="810" y="128" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">CircleCI</text>
+        </g></a>
+        <a href="/circle-ci" target="_top" aria-label="CircleCI: English"><g id="node-right0-0" data-node-id="right0-0">
           <rect x="948" y="48" width="176" height="40" rx="8" class="c-mask"/>
           <rect x="948" y="48" width="176" height="40" rx="8" class="c-external" stroke-width="1.5"/>
           <text x="1036" y="72" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">English</text>
         </g></a>
-        <a href="/jenkins/hinglish" target="_top" aria-label="Jenkins: Hinglish"><g id="node-right0-1" data-node-id="right0-1">
+        <a href="/circle-ci/hinglish" target="_top" aria-label="CircleCI: Hinglish"><g id="node-right0-1" data-node-id="right0-1">
           <rect x="948" y="104" width="176" height="40" rx="8" class="c-mask"/>
           <rect x="948" y="104" width="176" height="40" rx="8" class="c-external" stroke-width="1.5"/>
           <text x="1036" y="128" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Hinglish</text>
         </g></a>
-        <a href="/jenkins/hi" target="_top" aria-label="Jenkins: हिंदी"><g id="node-right0-2" data-node-id="right0-2">
+        <a href="/circle-ci/hi" target="_top" aria-label="CircleCI: हिंदी"><g id="node-right0-2" data-node-id="right0-2">
           <rect x="948" y="160" width="176" height="40" rx="8" class="c-mask"/>
           <rect x="948" y="160" width="176" height="40" rx="8" class="c-external" stroke-width="1.5"/>
           <text x="1036" y="184" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">हिंदी</text>
         </g></a>
-        <a href="/circle-ci" target="_top" aria-label="CircleCI"><g id="node-right1" data-node-id="right1">
+        <a href="/interview-questions/github-runners" target="_top" aria-label="Runners Q&amp;A"><g id="node-right1" data-node-id="right1">
           <rect x="732" y="266" width="156" height="52" rx="8" class="c-mask"/>
-          <rect x="732" y="266" width="156" height="52" rx="8" class="c-backend" stroke-width="1.5"/>
-          <text x="810" y="296" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">CircleCI</text>
+          <rect x="732" y="266" width="156" height="52" rx="8" class="c-frontend" stroke-width="1.5"/>
+          <text x="810" y="296" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Runners Q&amp;A</text>
         </g></a>
-        <a href="/circle-ci" target="_top" aria-label="CircleCI: English"><g id="node-right1-0" data-node-id="right1-0">
+        <a href="/interview-questions/github-runners" target="_top" aria-label="Runners Q&amp;A: English"><g id="node-right1-0" data-node-id="right1-0">
           <rect x="948" y="216" width="176" height="40" rx="8" class="c-mask"/>
           <rect x="948" y="216" width="176" height="40" rx="8" class="c-external" stroke-width="1.5"/>
           <text x="1036" y="240" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">English</text>
         </g></a>
-        <a href="/circle-ci/hinglish" target="_top" aria-label="CircleCI: Hinglish"><g id="node-right1-1" data-node-id="right1-1">
+        <a href="/interview-questions/github-runners-hinglish" target="_top" aria-label="Runners Q&amp;A: Hinglish"><g id="node-right1-1" data-node-id="right1-1">
           <rect x="948" y="272" width="176" height="40" rx="8" class="c-mask"/>
           <rect x="948" y="272" width="176" height="40" rx="8" class="c-external" stroke-width="1.5"/>
           <text x="1036" y="296" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Hinglish</text>
         </g></a>
-        <a href="/circle-ci/hi" target="_top" aria-label="CircleCI: हिंदी"><g id="node-right1-2" data-node-id="right1-2">
+        <a href="/interview-questions/github-runners-hi" target="_top" aria-label="Runners Q&amp;A: हिंदी"><g id="node-right1-2" data-node-id="right1-2">
           <rect x="948" y="328" width="176" height="40" rx="8" class="c-mask"/>
           <rect x="948" y="328" width="176" height="40" rx="8" class="c-external" stroke-width="1.5"/>
           <text x="1036" y="352" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">हिंदी</text>
         </g></a>
-        <a href="/interview-questions/github-runners" target="_top" aria-label="Interview Questions"><g id="node-right2" data-node-id="right2">
+        <a href="/interview-questions/gitlab-ci" target="_top" aria-label="GitLab CI Q&amp;A"><g id="node-right2" data-node-id="right2">
           <rect x="732" y="434" width="156" height="52" rx="8" class="c-mask"/>
-          <rect x="732" y="434" width="156" height="52" rx="8" class="c-frontend" stroke-width="1.5"/>
-          <text x="810" y="464" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Interview Questions</text>
+          <rect x="732" y="434" width="156" height="52" rx="8" class="c-messagebus" stroke-width="1.5"/>
+          <text x="810" y="464" class="t-primary" font-size="13.8" font-weight="600" text-anchor="middle">GitLab CI Q&amp;A</text>
         </g></a>
-        <a href="/interview-questions/github-runners" target="_top" aria-label="Interview Questions: English"><g id="node-right2-0" data-node-id="right2-0">
+        <a href="/interview-questions/gitlab-ci" target="_top" aria-label="GitLab CI Q&amp;A: English"><g id="node-right2-0" data-node-id="right2-0">
           <rect x="948" y="384" width="176" height="40" rx="8" class="c-mask"/>
           <rect x="948" y="384" width="176" height="40" rx="8" class="c-external" stroke-width="1.5"/>
           <text x="1036" y="408" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">English</text>
         </g></a>
-        <a href="/interview-questions/github-runners-hinglish" target="_top" aria-label="Interview Questions: Hinglish"><g id="node-right2-1" data-node-id="right2-1">
+        <a href="/interview-questions/gitlab-ci-hinglish" target="_top" aria-label="GitLab CI Q&amp;A: Hinglish"><g id="node-right2-1" data-node-id="right2-1">
           <rect x="948" y="440" width="176" height="40" rx="8" class="c-mask"/>
           <rect x="948" y="440" width="176" height="40" rx="8" class="c-external" stroke-width="1.5"/>
           <text x="1036" y="464" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Hinglish</text>
         </g></a>
-        <a href="/interview-questions/github-runners-hi" target="_top" aria-label="Interview Questions: हिंदी"><g id="node-right2-2" data-node-id="right2-2">
+        <a href="/interview-questions/gitlab-ci-hi" target="_top" aria-label="GitLab CI Q&amp;A: हिंदी"><g id="node-right2-2" data-node-id="right2-2">
           <rect x="948" y="496" width="176" height="40" rx="8" class="c-mask"/>
           <rect x="948" y="496" width="176" height="40" rx="8" class="c-external" stroke-width="1.5"/>
           <text x="1036" y="520" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">हिंदी</text>
         </g></a>
-        <a href="/resources" target="_top" aria-label="Resources"><g id="node-right3" data-node-id="right3">
-          <rect x="732" y="546" width="156" height="52" rx="8" class="c-mask"/>
-          <rect x="732" y="546" width="156" height="52" rx="8" class="c-database" stroke-width="1.5"/>
-          <text x="810" y="576" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Resources</text>
+        <a href="/interview-questions/circle-ci" target="_top" aria-label="CircleCI Q&amp;A"><g id="node-right3" data-node-id="right3">
+          <rect x="732" y="602" width="156" height="52" rx="8" class="c-mask"/>
+          <rect x="732" y="602" width="156" height="52" rx="8" class="c-backend" stroke-width="1.5"/>
+          <text x="810" y="632" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">CircleCI Q&amp;A</text>
+        </g></a>
+        <a href="/interview-questions/circle-ci" target="_top" aria-label="CircleCI Q&amp;A: English"><g id="node-right3-0" data-node-id="right3-0">
+          <rect x="948" y="552" width="176" height="40" rx="8" class="c-mask"/>
+          <rect x="948" y="552" width="176" height="40" rx="8" class="c-external" stroke-width="1.5"/>
+          <text x="1036" y="576" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">English</text>
+        </g></a>
+        <a href="/interview-questions/circle-ci-hinglish" target="_top" aria-label="CircleCI Q&amp;A: Hinglish"><g id="node-right3-1" data-node-id="right3-1">
+          <rect x="948" y="608" width="176" height="40" rx="8" class="c-mask"/>
+          <rect x="948" y="608" width="176" height="40" rx="8" class="c-external" stroke-width="1.5"/>
+          <text x="1036" y="632" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Hinglish</text>
+        </g></a>
+        <a href="/interview-questions/circle-ci-hi" target="_top" aria-label="CircleCI Q&amp;A: हिंदी"><g id="node-right3-2" data-node-id="right3-2">
+          <rect x="948" y="664" width="176" height="40" rx="8" class="c-mask"/>
+          <rect x="948" y="664" width="176" height="40" rx="8" class="c-external" stroke-width="1.5"/>
+          <text x="1036" y="688" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">हिंदी</text>
+        </g></a>
+        <a href="/resources" target="_top" aria-label="Resources"><g id="node-right4" data-node-id="right4">
+          <rect x="732" y="714" width="156" height="52" rx="8" class="c-mask"/>
+          <rect x="732" y="714" width="156" height="52" rx="8" class="c-database" stroke-width="1.5"/>
+          <text x="810" y="744" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Resources</text>
         </g></a>
       </svg>
 

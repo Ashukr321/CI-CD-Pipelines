@@ -146,7 +146,7 @@ vm:    machine: image: ubuntu-2404:current      # full VM with Docker
 - build:
     requires: [test, audit, gitleaks]   # wait for all checks
     context: [ghcr]                     # give it the registry secrets
-    filters: { branches: { only: main } }
+    filters: pipeline.git.branch == "main"
 - approve-deploy:
     type: approval                      # pause for a click
 - deploy:
@@ -184,7 +184,7 @@ Want auto-deploy without a click? Delete the `approve-deploy` job and change `de
 | `actions/cache` / `setup-node cache` | `restore_cache` / `save_cache` |
 | `actions/upload-artifact` | `store_artifacts` |
 | `needs: [test]` | `requires: [test]` |
-| `if: github.ref == 'refs/heads/main'` | `filters: branches: only: main` |
+| `if: github.ref == 'refs/heads/main'` | `filters: pipeline.git.branch == "main"` |
 | Secrets & variables | Contexts / Project env vars |
 | `environment` reviewers | `type: approval` job |
 | `${{ github.sha }}` | `$CIRCLE_SHA1` |
@@ -201,3 +201,7 @@ Want auto-deploy without a click? Delete the `approve-deploy` job and change `de
 - [ ] Server ready, `docker-compose.yml` uses the same image
 - [ ] `main` requires CircleCI checks on GitHub
 - [ ] First push to `main` is green, approval clicked, and `/health` answers
+
+---
+
+**Practice:** [Interview questions with answers](../interview-questions/circle-ci.md)
