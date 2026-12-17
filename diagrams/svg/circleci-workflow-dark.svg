@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Made with Archify (Apache-2.0), see LICENSE and NOTICE in this folder. -->
+<svg viewBox="0 0 1107 298" data-reader-fit="intrinsic-height" data-lifecycle-layout="main-path-v3" role="img" lang="en" aria-labelledby="archify-diagram-title" data-preset="classic" data-quality-profile="standard" data-quality-gates="advisory" data-motion-choreography="walk" xmlns="http://www.w3.org/2000/svg" width="1107" height="298" data-theme="dark" data-archify-bake="static">
+        <title id="archify-diagram-title">CircleCI workflow</title>
+        <style>
+svg { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Noto Sans Mono CJK SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', monospace; }
+.c-grid { stroke: #1e293b; fill: none; }
+.c-mask { fill: #0f172a; stroke: none; }
+.c-frontend { fill: rgba(8, 51, 68, 0.4); stroke: #22d3ee; }
+.c-backend { fill: rgba(6, 78, 59, 0.4); stroke: #34d399; }
+.c-cloud { fill: rgba(120, 53, 15, 0.3); stroke: #fbbf24; }
+.t-primary { fill: #ffffff; }
+.t-muted { fill: #94a3b8; }
+.t-frontend { fill: #22d3ee; }
+.t-backend { fill: #34d399; }
+.t-cloud { fill: #fbbf24; }
+svg[data-preset="classic"] .c-grid { stroke: transparent; }
+svg[data-preset="classic"][data-theme="dark"] [data-node-id] > rect:not(.c-mask) { filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35)); }
+svg[data-preset="classic"][data-theme="dark"] [data-edge-from] { stroke-linecap: round; stroke-linejoin: round; }
+svg .semantic-sigil { fill: none; stroke: currentColor; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; opacity: 0.76; }
+svg .semantic-sigil > * { vector-effect: non-scaling-stroke; }
+svg .s-backend { color: #34d399; }
+svg .s-cloud { color: #fbbf24; }
+.a-default { stroke: #94a3b8; fill: none; }
+.a-emphasis { stroke: #34d399; fill: none; }
+.m-default { fill: #94a3b8; }
+.m-emphasis { fill: #34d399; }
+.m-security { fill: #e28295; }
+.m-dashed { fill: #9d8df1; }
+svg [data-node-id] > .c-mask { fill-opacity: 1; }
+</style><rect class="archify-bake-background" x="0" y="0" width="1107" height="298" fill="#020617"/>
+        <defs>
+          <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-default" />
+          </marker>
+          <marker id="arrowhead-emphasis" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-emphasis" />
+          </marker>
+          <marker id="arrowhead-security" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-security" />
+          </marker>
+          <marker id="arrowhead-dashed" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-dashed" />
+          </marker>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" class="c-grid" stroke-width="0.5"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#grid)" />
+        <g>
+          <path d="M 196 60 L 268 60" fill="none" stroke="#0f172a" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="push" d="M 196 60 L 268 60" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        </g>
+        <g>
+          <path d="M 148 92 L 148 132 Q 148 144 160 144 L 198.8 144 Q 210.8 144 210.8 156 L 210.8 202" fill="none" stroke="#0f172a" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="push" d="M 148 92 L 148 132 Q 148 144 160 144 L 198.8 144 Q 210.8 144 210.8 156 L 210.8 202" class="a-default" stroke-width="1.2" marker-end="url(#arrowhead)"/>
+        </g>
+        <g>
+          <path d="M 174 92 L 174 114 Q 174 126 186 126 L 382.8 126 Q 394.8 126 394.8 138 L 394.8 202" fill="none" stroke="#0f172a" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="push" d="M 174 92 L 174 114 Q 174 126 186 126 L 382.8 126 Q 394.8 126 394.8 138 L 394.8 202" class="a-default" stroke-width="1.2" marker-end="url(#arrowhead)"/>
+        </g>
+        <g>
+          <path d="M 408 60 L 480 60" fill="none" stroke="#0f172a" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="test" d="M 408 60 L 480 60" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        </g>
+        <g>
+          <path d="M 306.8 202 L 306.8 156 Q 306.8 144 318.8 144 L 490 144 Q 502 144 502 132 L 502 92" fill="none" stroke="#0f172a" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="audit" d="M 306.8 202 L 306.8 156 Q 306.8 144 318.8 144 L 490 144 Q 502 144 502 132 L 502 92" class="a-default" stroke-width="1.2" marker-end="url(#arrowhead)"/>
+        </g>
+        <g>
+          <path d="M 490.8 202 L 490.8 138 Q 490.8 126 502.8 126 L 516 126 Q 528 126 528 114 L 528 92" fill="none" stroke="#0f172a" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="gitleaks" d="M 490.8 202 L 490.8 138 Q 490.8 126 502.8 126 L 516 126 Q 528 126 528 114 L 528 92" class="a-default" stroke-width="1.2" marker-end="url(#arrowhead)"/>
+        </g>
+        <g>
+          <path d="M 627 60 L 699 60" fill="none" stroke="#0f172a" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="build" d="M 627 60 L 699 60" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        </g>
+        <g>
+          <path d="M 839 60 L 911 60" fill="none" stroke="#0f172a" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="approve" d="M 839 60 L 911 60" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        </g>
+        <g id="node-push" data-node-id="push">
+          <rect x="56" y="28" width="140" height="64" rx="8" class="c-mask"/>
+          <rect x="56" y="28" width="140" height="64" rx="8" class="c-frontend" stroke-width="1.5"/>
+          <g aria-hidden="true"><circle cx="30" cy="60" r="4.5" style="fill: #34d399"/><path d="M 34.5 60 L 49 60" class="a-emphasis" stroke-width="1.4"/><path d="M 48 56.5 L 55 60 L 48 63.5 Z" style="fill: #34d399"/></g>
+          <text x="126" y="65" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">git push</text>
+        </g>
+        <g id="node-test" data-node-id="test">
+          <rect x="268" y="28" width="140" height="64" rx="8" class="c-mask"/>
+          <rect x="268" y="28" width="140" height="64" rx="8" class="c-frontend" stroke-width="1.5"/>
+          <text x="338" y="51" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">test</text>
+          <text x="338" y="68" class="t-muted" font-size="11" text-anchor="middle">in parallel</text>
+          <text x="338" y="83" class="t-frontend" font-size="10" text-anchor="middle">every branch</text>
+        </g>
+        <g id="node-audit" data-node-id="audit">
+          <rect x="188.75" y="202" width="140" height="64" rx="8" class="c-mask"/>
+          <rect x="188.75" y="202" width="140" height="64" rx="8" class="c-frontend" stroke-width="1.5"/>
+          <text x="258.75" y="225" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">audit</text>
+          <text x="258.75" y="242" class="t-muted" font-size="11" text-anchor="middle">in parallel</text>
+          <text x="258.75" y="257" class="t-frontend" font-size="10" text-anchor="middle">every branch</text>
+        </g>
+        <g id="node-gitleaks" data-node-id="gitleaks">
+          <rect x="372.75" y="202" width="140" height="64" rx="8" class="c-mask"/>
+          <rect x="372.75" y="202" width="140" height="64" rx="8" class="c-frontend" stroke-width="1.5"/>
+          <text x="442.75" y="225" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">gitleaks</text>
+          <text x="442.75" y="242" class="t-muted" font-size="11" text-anchor="middle">in parallel</text>
+          <text x="442.75" y="257" class="t-frontend" font-size="10" text-anchor="middle">every branch</text>
+        </g>
+        <g id="node-build" data-node-id="build">
+          <rect x="480" y="28" width="147" height="64" rx="8" class="c-mask"/>
+          <rect x="480" y="28" width="147" height="64" rx="8" class="c-frontend" stroke-width="1.5"/>
+          <text x="553.5" y="51" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">build</text>
+          <text x="553.5" y="68" class="t-muted" font-size="11" text-anchor="middle">docker, trivy, push</text>
+          <text x="553.5" y="83" class="t-frontend" font-size="10" text-anchor="middle">main only</text>
+        </g>
+        <g id="node-approve" data-node-id="approve">
+          <rect x="699" y="28" width="140" height="64" rx="8" class="c-mask"/>
+          <rect x="699" y="28" width="140" height="64" rx="8" class="c-cloud" stroke-width="1.5"/>
+          <g aria-hidden="true" class="semantic-sigil s-cloud" transform="translate(705 34) scale(0.6875)">
+            <path d="M4 2.5h8M4 13.5h8M5 3c0 2.8 2 3.2 3 5-1 1.8-3 2.2-3 5M11 3c0 2.8-2 3.2-3 5 1 1.8 3 2.2 3 5"/>
+          </g>
+          <text x="769" y="51" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Approve</text>
+          <text x="769" y="68" class="t-muted" font-size="11" text-anchor="middle">button</text>
+          <text x="769" y="83" class="t-cloud" font-size="10" text-anchor="middle">main only</text>
+        </g>
+        <g id="node-deploy" data-node-id="deploy">
+          <rect x="911" y="28" width="140" height="64" rx="8" class="c-mask"/>
+          <rect x="911" y="28" width="140" height="64" rx="8" class="c-backend" stroke-width="1.5"/>
+          <rect x="914" y="31" width="134" height="58" rx="5" class="c-backend" style="fill: none" stroke-width="1"/>
+          <g aria-hidden="true" class="semantic-sigil s-backend" transform="translate(917 34) scale(0.6875)">
+            <circle cx="8" cy="8" r="5.3"/>
+            <path d="m5.2 8 1.8 1.8 3.8-4"/>
+          </g>
+          <text x="981" y="51" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">deploy</text>
+          <text x="981" y="68" class="t-muted" font-size="11" text-anchor="middle">ssh + curl</text>
+          <text x="981" y="83" class="t-backend" font-size="10" text-anchor="middle">main only</text>
+        </g>
+      </svg>
+

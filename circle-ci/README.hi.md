@@ -43,6 +43,14 @@ CircleCI एक **cloud CI/CD service** है। आप अपना GitHub, Gi
 
 ## 3. Pipeline कैसे चलती है
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/circleci-workflow-dark.svg">
+  <img src="../diagrams/svg/circleci-workflow-light.svg" alt="CircleCI workflow: test, audit और gitleaks हर branch पर साथ-साथ चलते हैं; फिर build, Approve और deploy सिर्फ़ main पर">
+</picture>
+
+<details>
+<summary>टेक्स्ट रूप</summary>
+
 ```
                  ┌──────────┐
             ┌──► │   test   │ ──┐
@@ -53,6 +61,8 @@ CircleCI एक **cloud CI/CD service** है। आप अपना GitHub, Gi
                  └──────────┘        push)
    (हर branch पर, साथ-साथ)            (सिर्फ़ main branch पर)
 ```
+
+</details>
 
 - `test`, `audit` और `gitleaks` **एक साथ** शुरू होते हैं, इसलिए नतीजा जल्दी मिलता है।
 - `build` तीनों का इंतज़ार करता है (`requires`)।

@@ -36,6 +36,14 @@ You do not need to install anything. GitLab.com gives free shared **runners** (m
 
 ## 3. How the Pipeline Flows
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/gitlab-pipeline-dark.svg">
+  <img src="../diagrams/svg/gitlab-pipeline-light.svg" alt="GitLab pipeline: test and security run on every merge request and main; build, scan and deploy run only on main">
+</picture>
+
+<details>
+<summary>Text version</summary>
+
 ```
 push / merge request
         │
@@ -47,6 +55,8 @@ push / merge request
    └─────────┘   └──────────┘   └───────┘   └──────┘   └────────┘
    (every MR and main)           (only on main branch)
 ```
+
+</details>
 
 - On a **merge request**: only `test` and `security` run. This tells you if the code is safe to merge.
 - On **main**: all stages run, and the app goes live.

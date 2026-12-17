@@ -10,6 +10,21 @@
 
 # CI/CD Pipelines for Node.js Projects
 
+## Map
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="diagrams/svg/mind-map-dark.svg">
+  <img src="diagrams/svg/mind-map-light.svg" alt="Mind map of every section: Tools, GitHub Runners, GitLab CI, Jenkins, CircleCI, Interview Questions and Resources">
+</picture>
+
+- **Tools:** [Overview](README.md) · [Tools list](current-stable-cicd-tools/README.md) · [Integration Guide](current-stable-cicd-tools/INTEGRATION_GUIDE.md)
+- **GitHub Runners:** [English](github-runners/README.md) · [Hinglish](github-runners/README.hinglish.md) · [हिंदी](github-runners/README.hi.md)
+- **GitLab CI:** [English](gitlab-ci/README.md) · [Hinglish](gitlab-ci/README.hinglish.md) · [हिंदी](gitlab-ci/README.hi.md)
+- **Jenkins:** [English](Jenkins/README.md) · [Hinglish](Jenkins/README.hinglish.md) · [हिंदी](Jenkins/README.hi.md)
+- **CircleCI:** [English](circle-ci/README.md) · [Hinglish](circle-ci/README.hinglish.md) · [हिंदी](circle-ci/README.hi.md)
+- **Interview Questions:** [English](interview-questions/github-runners.md) · [Hinglish](interview-questions/github-runners.hinglish.md) · [हिंदी](interview-questions/github-runners.hi.md)
+- **[Resources](resources)**
+
 ## Tools
 
 - [Current Stable Tools for CI/CD](current-stable-cicd-tools/README.md): tools list by pipeline stage
@@ -27,6 +42,10 @@
 | Jenkins | [`Jenkinsfile`](Jenkins/Jenkinsfile) | [English](Jenkins/README.md) · [Hinglish](Jenkins/README.hinglish.md) · [हिंदी](Jenkins/README.hi.md) |
 | CircleCI | [`.circleci/config.yml`](circle-ci/.circleci/config.yml) | [English](circle-ci/README.md) · [Hinglish](circle-ci/README.hinglish.md) · [हिंदी](circle-ci/README.hi.md) |
 
+## Interview Questions
+
+- GitHub Runners, scenario-based with answers: [English](interview-questions/github-runners.md) · [Hinglish](interview-questions/github-runners.hinglish.md) · [हिंदी](interview-questions/github-runners.hi.md)
+
 ## Resources
 
 | Diagram | Preview |
@@ -39,3 +58,7 @@
 | [Why Nginx Exists](resources/why_nginx_exists.svg) | <img src="resources/why_nginx_exists.svg" width="300"/> |
 | [Hostinger DNS Records](resources/hostinger_dns_records.svg) | <img src="resources/hostinger_dns_records.svg" width="300"/> |
 | [Hostinger Subdomain Steps](resources/hostinger_subdomain_steps.svg) | <img src="resources/hostinger_subdomain_steps.svg" width="300"/> |
+
+## Credits
+
+Diagrams in [`diagrams/`](diagrams) are made with [Archify](https://github.com/tt-a1i/archify) (Apache-2.0, see [LICENSE](diagrams/svg/LICENSE) and [NOTICE](diagrams/svg/NOTICE)). To change one, edit its `.json` file and run [`diagrams/build.mjs`](diagrams/build.mjs).

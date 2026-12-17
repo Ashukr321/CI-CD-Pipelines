@@ -36,6 +36,14 @@ GitLab CI/CD एक टूल है जो **GitLab के अंदर ही 
 
 ## 3. Pipeline कैसे चलती है
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/gitlab-pipeline-dark.svg">
+  <img src="../diagrams/svg/gitlab-pipeline-light.svg" alt="GitLab pipeline: test और security हर MR और main पर; build, scan और deploy सिर्फ़ main पर">
+</picture>
+
+<details>
+<summary>टेक्स्ट रूप</summary>
+
 ```
 push / merge request
         │
@@ -47,6 +55,8 @@ push / merge request
    └─────────┘   └──────────┘   └───────┘   └──────┘   └────────┘
    (हर MR और main पर)             (सिर्फ़ main branch पर)
 ```
+
+</details>
 
 - **Merge request** पर: सिर्फ़ `test` और `security` चलते हैं। इससे पता चलता है कि code merge करने लायक है या नहीं।
 - **main** पर: सारे stages चलते हैं और ऐप live हो जाता है।

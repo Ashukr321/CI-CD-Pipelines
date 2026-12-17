@@ -1,0 +1,20 @@
+{
+  "type": "lifecycle",
+  "title": "GitLab CI/CD pipeline",
+  "mainPath": ["push", "test", "security", "build", "scan", "deploy"],
+  "states": [
+    { "id": "push", "type": "start", "label": "push", "sublabel": "or merge request" },
+    { "id": "test", "type": "active", "label": "test", "sublabel": "lint, jest, SAST", "tag": "every MR + main" },
+    { "id": "security", "type": "active", "label": "security", "sublabel": "npm audit, gitleaks", "tag": "every MR + main" },
+    { "id": "build", "type": "active", "label": "build", "sublabel": "docker push", "tag": "main only" },
+    { "id": "scan", "type": "active", "label": "scan", "sublabel": "trivy", "tag": "main only" },
+    { "id": "deploy", "type": "success", "label": "deploy", "sublabel": "ssh + curl", "tag": "main only" }
+  ],
+  "transitions": [
+    { "from": "push", "to": "test" },
+    { "from": "test", "to": "security" },
+    { "from": "security", "to": "build" },
+    { "from": "build", "to": "scan" },
+    { "from": "scan", "to": "deploy" }
+  ]
+}

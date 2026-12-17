@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Made with Archify (Apache-2.0), see LICENSE and NOTICE in this folder. -->
+<svg viewBox="0 0 1164 666" role="img" lang="en" aria-labelledby="archify-diagram-title" data-preset="classic" data-quality-profile="standard" data-quality-gates="advisory" data-node-ui="" data-reader-fit="intrinsic-height" data-reader-min-text="7.5" data-reader-primary-text="14" xmlns="http://www.w3.org/2000/svg" width="1164" height="666" data-theme="light" data-archify-bake="static">
+        <title id="archify-diagram-title">CI/CD Pipelines</title>
+        <style>
+svg { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Noto Sans Mono CJK SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', monospace; }
+.c-grid { stroke: #e9edf2; fill: none; }
+.c-mask { fill: #ffffff; stroke: none; }
+.c-frontend { fill: rgba(34, 211, 238, 0.15); stroke: #0891b2; }
+.c-backend { fill: rgba(52, 211, 153, 0.18); stroke: #059669; }
+.c-database { fill: rgba(167, 139, 250, 0.2); stroke: #7c3aed; }
+.c-cloud { fill: rgba(251, 191, 36, 0.18); stroke: #d97706; }
+.c-security { fill: rgba(251, 113, 133, 0.15); stroke: #e11d48; }
+.c-messagebus { fill: rgba(251, 146, 60, 0.15); stroke: #ea580c; }
+.c-external { fill: rgba(148, 163, 184, 0.18); stroke: #64748b; }
+.t-primary { fill: #111827; }
+svg[data-preset="classic"] .c-grid { stroke: transparent; }
+svg[data-preset="classic"][data-theme="light"] [data-node-id] > rect:not(.c-mask) { filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.045)) drop-shadow(0 6px 14px rgba(15, 23, 42, 0.055)); }
+svg[data-preset="classic"][data-theme="light"][data-node-ui] [data-node-id] > rect { rx: 10px; }
+svg[data-preset="classic"][data-theme="light"][data-node-ui] [data-node-id] > rect:not(.c-mask).c-frontend { fill: #eaf6f8; stroke: #5eafc7; }
+svg[data-preset="classic"][data-theme="light"][data-node-ui] [data-node-id] > rect:not(.c-mask).c-backend { fill: #eaf6f2; stroke: #5cb29e; }
+svg[data-preset="classic"][data-theme="light"][data-node-ui] [data-node-id] > rect:not(.c-mask).c-database { fill: #f4eefd; stroke: #9f7ee8; }
+svg[data-preset="classic"][data-theme="light"][data-node-ui] [data-node-id] > rect:not(.c-mask).c-cloud { fill: #fcf3ea; stroke: #d3a066; }
+svg[data-preset="classic"][data-theme="light"][data-node-ui] [data-node-id] > rect:not(.c-mask).c-security { fill: #fcecef; stroke: #d76e8b; }
+svg[data-preset="classic"][data-theme="light"][data-node-ui] [data-node-id] > rect:not(.c-mask).c-messagebus { fill: #fdf1ea; stroke: #dc8f6a; }
+svg[data-preset="classic"][data-theme="light"][data-node-ui] [data-node-id] > rect:not(.c-mask).c-external { fill: #f2f3f5; stroke: #919fb1; }
+svg[data-preset="classic"][data-theme="light"][data-node-ui] g[data-edge-from] > rect.c-mask { rx: 6px; stroke: none; }
+svg[data-preset="classic"][data-theme="light"] [data-edge-from] { stroke-linecap: round; stroke-linejoin: round; }
+.a-default { stroke: #64748b; fill: none; }
+.m-default { fill: #64748b; }
+.m-emphasis { fill: #059669; }
+.m-security { fill: #b43b57; }
+.m-dashed { fill: #6d4fc2; }
+svg [data-node-id] > .c-mask { fill-opacity: 1; }
+a:is(:hover, :focus-visible) rect { stroke-width: 3; }
+a { outline: none; }
+</style><rect class="archify-bake-background" x="0" y="0" width="1164" height="666" fill="#f4f5f7"/>
+        <defs>
+          <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-default" />
+          </marker>
+          <marker id="arrowhead-emphasis" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-emphasis" />
+          </marker>
+          <marker id="arrowhead-security" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-security" />
+          </marker>
+          <marker id="arrowhead-dashed" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-dashed" />
+          </marker>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" class="c-grid" stroke-width="0.5"/>
+          </pattern>
+        </defs>
+        <style>svg[data-node-ui] [data-node-id] > rect:not(.c-mask) { stroke-width: 1.25px; }
+:is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] > rect:not(.c-mask).c-frontend { fill: #dff1f5; stroke: #4db0c8; }
+:is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] > rect:not(.c-mask).c-backend { fill: #dff1ec; stroke: #4bb393; }
+:is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] > rect:not(.c-mask).c-database { fill: #eee5fd; stroke: #a171f2; }
+:is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] > rect:not(.c-mask).c-cloud { fill: #faeddf; stroke: #e49d4c; }
+:is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] > rect:not(.c-mask).c-security { fill: #fbe2e7; stroke: #e95c7b; }
+:is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] > rect:not(.c-mask).c-messagebus { fill: #fce9df; stroke: #f08750; }
+:is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] > rect:not(.c-mask).c-external { fill: #ebedf0; stroke: #8f9bab; }
+svg[data-node-ui]:is([data-preset="classic"], [data-preset="signal-flow"], [data-preset="editorial"]) .c-region { fill: rgba(217, 119, 6, 0.03); stroke: #d1ae85; stroke-dasharray: none; }
+svg[data-node-ui] .c-security-group { stroke: #d86a88; }
+svg[data-node-ui]:is([data-preset="classic"], [data-preset="signal-flow"], [data-preset="editorial"]) .c-security-group { stroke-dasharray: 4 3; }
+svg[data-node-ui]:is([data-preset="classic"], [data-preset="signal-flow"], [data-preset="editorial"]) .c-lane { stroke: #cbd5e1; stroke-dasharray: none; }
+svg[data-node-ui] [data-graph-role="structural-frame-label-mask"] { rx: 5px; fill: #fbf1e6; stroke: #f1cba0; stroke-width: .8px; }
+svg[data-node-ui] [data-composition-frame-kind="security-group"] > [data-graph-role="structural-frame-label-mask"] { fill: #fcebef; stroke: #f4aebd; }
+svg[data-node-ui] .phase-rule { opacity: .5; stroke-dasharray: none; }
+svg[data-node-ui] .phase-chip { stroke: #cbd5e1; stroke-width: .75px; }
+svg[data-node-ui] g[data-edge-from] > rect.c-mask { rx: 7px; stroke: #cbd5e1; stroke-width: .75px; }
+svg[data-node-ui][data-preset="blueprint"] :is([data-graph-role="structural-frame-label-mask"], g[data-edge-from] > rect.c-mask, .phase-chip) { rx: 2px; }
+svg[data-node-ui][data-preset="editorial"] :is([data-graph-role="structural-frame-label-mask"], g[data-edge-from] > rect.c-mask, .phase-chip) { rx: 3px; }</style>
+        <rect width="100%" height="100%" fill="url(#grid)" />
+        <g>
+          <path d="M 492 306 L 470 306 Q 462 306 462 298 L 462 160 Q 462 152 454 152 L 432 152" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="root" d="M 492 306 L 470 306 Q 462 306 462 298 L 462 160 Q 462 152 454 152 L 432 152" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g>
+          <path d="M 276 142 L 254 142 Q 246 142 246 134 L 246 104 Q 246 96 238 96 L 216 96" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="left0" d="M 276 142 L 254 142 Q 246 142 246 134 L 246 104 Q 246 96 238 96 L 216 96" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g>
+          <path d="M 276 152 L 216 152" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="left0" d="M 276 152 L 216 152" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g>
+          <path d="M 276 162 L 254 162 Q 246 162 246 170 L 246 200 Q 246 208 238 208 L 216 208" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="left0" d="M 276 162 L 254 162 Q 246 162 246 170 L 246 200 Q 246 208 238 208 L 216 208" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g>
+          <path d="M 492 320 L 432 320" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="root" d="M 492 320 L 432 320" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g>
+          <path d="M 276 310 L 254 310 Q 246 310 246 302 L 246 272 Q 246 264 238 264 L 216 264" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="left1" d="M 276 310 L 254 310 Q 246 310 246 302 L 246 272 Q 246 264 238 264 L 216 264" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g>
+          <path d="M 276 320 L 216 320" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="left1" d="M 276 320 L 216 320" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g>
+          <path d="M 276 330 L 254 330 Q 246 330 246 338 L 246 368 Q 246 376 238 376 L 216 376" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="left1" d="M 276 330 L 254 330 Q 246 330 246 338 L 246 368 Q 246 376 238 376 L 216 376" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g>
+          <path d="M 492 334 L 470 334 Q 462 334 462 342 L 462 480 Q 462 488 454 488 L 432 488" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="root" d="M 492 334 L 470 334 Q 462 334 462 342 L 462 480 Q 462 488 454 488 L 432 488" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g>
+          <path d="M 276 478 L 254 478 Q 246 478 246 470 L 246 440 Q 246 432 238 432 L 216 432" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="left2" d="M 276 478 L 254 478 Q 246 478 246 470 L 246 440 Q 246 432 238 432 L 216 432" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g>
+          <path d="M 276 488 L 216 488" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="left2" d="M 276 488 L 216 488" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g>
+          <path d="M 276 498 L 254 498 Q 246 498 246 506 L 246 536 Q 246 544 238 544 L 216 544" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="left2" d="M 276 498 L 254 498 Q 246 498 246 506 L 246 536 Q 246 544 238 544 L 216 544" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g>
+          <path d="M 672 300 L 688 300 Q 696 300 696 292 L 696 132 Q 696 124 704 124 L 732 124" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="root" d="M 672 300 L 688 300 Q 696 300 696 292 L 696 132 Q 696 124 704 124 L 732 124" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g>
+          <path d="M 888 114 L 910 114 Q 918 114 918 106 L 918 76 Q 918 68 926 68 L 948 68" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="right0" d="M 888 114 L 910 114 Q 918 114 918 106 L 918 76 Q 918 68 926 68 L 948 68" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g>
+          <path d="M 888 124 L 948 124" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="right0" d="M 888 124 L 948 124" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g>
+          <path d="M 888 134 L 910 134 Q 918 134 918 142 L 918 172 Q 918 180 926 180 L 948 180" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="right0" d="M 888 134 L 910 134 Q 918 134 918 142 L 918 172 Q 918 180 926 180 L 948 180" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g>
+          <path d="M 672 313.3333333333333 L 694 313.3333333333333 Q 702 313.3333333333333 702 305.3333333333333 L 702 300 Q 702 292 710 292 L 732 292" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="root" d="M 672 313.3333333333333 L 694 313.3333333333333 Q 702 313.3333333333333 702 305.3333333333333 L 702 300 Q 702 292 710 292 L 732 292" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g>
+          <path d="M 888 282 L 910 282 Q 918 282 918 274 L 918 244 Q 918 236 926 236 L 948 236" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="right1" d="M 888 282 L 910 282 Q 918 282 918 274 L 918 244 Q 918 236 926 236 L 948 236" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g>
+          <path d="M 888 292 L 948 292" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="right1" d="M 888 292 L 948 292" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g>
+          <path d="M 888 302 L 910 302 Q 918 302 918 310 L 918 340 Q 918 348 926 348 L 948 348" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="right1" d="M 888 302 L 910 302 Q 918 302 918 310 L 918 340 Q 918 348 926 348 L 948 348" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g>
+          <path d="M 672 326.6666666666667 L 694 326.6666666666667 Q 702 326.6666666666667 702 334.6666666666667 L 702 452 Q 702 460 710 460 L 732 460" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="root" d="M 672 326.6666666666667 L 694 326.6666666666667 Q 702 326.6666666666667 702 334.6666666666667 L 702 452 Q 702 460 710 460 L 732 460" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g>
+          <path d="M 888 450 L 910 450 Q 918 450 918 442 L 918 412 Q 918 404 926 404 L 948 404" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="right2" d="M 888 450 L 910 450 Q 918 450 918 442 L 918 412 Q 918 404 926 404 L 948 404" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g>
+          <path d="M 888 460 L 948 460" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="right2" d="M 888 460 L 948 460" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g>
+          <path d="M 888 470 L 910 470 Q 918 470 918 478 L 918 508 Q 918 516 926 516 L 948 516" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="right2" d="M 888 470 L 910 470 Q 918 470 918 478 L 918 508 Q 918 516 926 516 L 948 516" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g>
+          <path d="M 672 340 L 688 340 Q 696 340 696 348 L 696 564 Q 696 572 704 572 L 732 572" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="root" d="M 672 340 L 688 340 Q 696 340 696 348 L 696 564 Q 696 572 704 572 L 732 572" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g id="node-root" data-node-id="root">
+          <rect x="492" y="284" width="180" height="72" rx="8" class="c-mask"/>
+          <rect x="492" y="284" width="180" height="72" rx="8" class="c-frontend" stroke-width="1.5"/>
+          <text x="582" y="324" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">CI/CD Pipelines</text>
+        </g>
+        <a href="/current-stable-cicd-tools" target="_top" aria-label="Tools"><g id="node-left0" data-node-id="left0">
+          <rect x="276" y="126" width="156" height="52" rx="8" class="c-mask"/>
+          <rect x="276" y="126" width="156" height="52" rx="8" class="c-cloud" stroke-width="1.5"/>
+          <text x="354" y="156" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Tools</text>
+        </g></a>
+        <a href="/current-stable-cicd-tools/overview" target="_top" aria-label="Tools: Overview"><g id="node-left0-0" data-node-id="left0-0">
+          <rect x="40" y="76" width="176" height="40" rx="8" class="c-mask"/>
+          <rect x="40" y="76" width="176" height="40" rx="8" class="c-external" stroke-width="1.5"/>
+          <text x="128" y="100" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Overview</text>
+        </g></a>
+        <a href="/current-stable-cicd-tools" target="_top" aria-label="Tools: Tools list"><g id="node-left0-1" data-node-id="left0-1">
+          <rect x="40" y="132" width="176" height="40" rx="8" class="c-mask"/>
+          <rect x="40" y="132" width="176" height="40" rx="8" class="c-external" stroke-width="1.5"/>
+          <text x="128" y="156" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Tools list</text>
+        </g></a>
+        <a href="/current-stable-cicd-tools/integration-guide" target="_top" aria-label="Tools: Integration Guide"><g id="node-left0-2" data-node-id="left0-2">
+          <rect x="40" y="188" width="176" height="40" rx="8" class="c-mask"/>
+          <rect x="40" y="188" width="176" height="40" rx="8" class="c-external" stroke-width="1.5"/>
+          <text x="128" y="212" class="t-primary" font-size="12.5" font-weight="600" text-anchor="middle">Integration Guide</text>
+        </g></a>
+        <a href="/github-runners" target="_top" aria-label="GitHub Runners"><g id="node-left1" data-node-id="left1">
+          <rect x="276" y="294" width="156" height="52" rx="8" class="c-mask"/>
+          <rect x="276" y="294" width="156" height="52" rx="8" class="c-frontend" stroke-width="1.5"/>
+          <text x="354" y="324" class="t-primary" font-size="12.8" font-weight="600" text-anchor="middle">GitHub Runners</text>
+        </g></a>
+        <a href="/github-runners" target="_top" aria-label="GitHub Runners: English"><g id="node-left1-0" data-node-id="left1-0">
+          <rect x="40" y="244" width="176" height="40" rx="8" class="c-mask"/>
+          <rect x="40" y="244" width="176" height="40" rx="8" class="c-external" stroke-width="1.5"/>
+          <text x="128" y="268" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">English</text>
+        </g></a>
+        <a href="/github-runners/hinglish" target="_top" aria-label="GitHub Runners: Hinglish"><g id="node-left1-1" data-node-id="left1-1">
+          <rect x="40" y="300" width="176" height="40" rx="8" class="c-mask"/>
+          <rect x="40" y="300" width="176" height="40" rx="8" class="c-external" stroke-width="1.5"/>
+          <text x="128" y="324" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Hinglish</text>
+        </g></a>
+        <a href="/github-runners/hi" target="_top" aria-label="GitHub Runners: हिंदी"><g id="node-left1-2" data-node-id="left1-2">
+          <rect x="40" y="356" width="176" height="40" rx="8" class="c-mask"/>
+          <rect x="40" y="356" width="176" height="40" rx="8" class="c-external" stroke-width="1.5"/>
+          <text x="128" y="380" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">हिंदी</text>
+        </g></a>
+        <a href="/gitlab-ci" target="_top" aria-label="GitLab CI"><g id="node-left2" data-node-id="left2">
+          <rect x="276" y="462" width="156" height="52" rx="8" class="c-mask"/>
+          <rect x="276" y="462" width="156" height="52" rx="8" class="c-messagebus" stroke-width="1.5"/>
+          <text x="354" y="492" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">GitLab CI</text>
+        </g></a>
+        <a href="/gitlab-ci" target="_top" aria-label="GitLab CI: English"><g id="node-left2-0" data-node-id="left2-0">
+          <rect x="40" y="412" width="176" height="40" rx="8" class="c-mask"/>
+          <rect x="40" y="412" width="176" height="40" rx="8" class="c-external" stroke-width="1.5"/>
+          <text x="128" y="436" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">English</text>
+        </g></a>
+        <a href="/gitlab-ci/hinglish" target="_top" aria-label="GitLab CI: Hinglish"><g id="node-left2-1" data-node-id="left2-1">
+          <rect x="40" y="468" width="176" height="40" rx="8" class="c-mask"/>
+          <rect x="40" y="468" width="176" height="40" rx="8" class="c-external" stroke-width="1.5"/>
+          <text x="128" y="492" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Hinglish</text>
+        </g></a>
+        <a href="/gitlab-ci/hi" target="_top" aria-label="GitLab CI: हिंदी"><g id="node-left2-2" data-node-id="left2-2">
+          <rect x="40" y="524" width="176" height="40" rx="8" class="c-mask"/>
+          <rect x="40" y="524" width="176" height="40" rx="8" class="c-external" stroke-width="1.5"/>
+          <text x="128" y="548" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">हिंदी</text>
+        </g></a>
+        <a href="/jenkins" target="_top" aria-label="Jenkins"><g id="node-right0" data-node-id="right0">
+          <rect x="732" y="98" width="156" height="52" rx="8" class="c-mask"/>
+          <rect x="732" y="98" width="156" height="52" rx="8" class="c-security" stroke-width="1.5"/>
+          <text x="810" y="128" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Jenkins</text>
+        </g></a>
+        <a href="/jenkins" target="_top" aria-label="Jenkins: English"><g id="node-right0-0" data-node-id="right0-0">
+          <rect x="948" y="48" width="176" height="40" rx="8" class="c-mask"/>
+          <rect x="948" y="48" width="176" height="40" rx="8" class="c-external" stroke-width="1.5"/>
+          <text x="1036" y="72" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">English</text>
+        </g></a>
+        <a href="/jenkins/hinglish" target="_top" aria-label="Jenkins: Hinglish"><g id="node-right0-1" data-node-id="right0-1">
+          <rect x="948" y="104" width="176" height="40" rx="8" class="c-mask"/>
+          <rect x="948" y="104" width="176" height="40" rx="8" class="c-external" stroke-width="1.5"/>
+          <text x="1036" y="128" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Hinglish</text>
+        </g></a>
+        <a href="/jenkins/hi" target="_top" aria-label="Jenkins: हिंदी"><g id="node-right0-2" data-node-id="right0-2">
+          <rect x="948" y="160" width="176" height="40" rx="8" class="c-mask"/>
+          <rect x="948" y="160" width="176" height="40" rx="8" class="c-external" stroke-width="1.5"/>
+          <text x="1036" y="184" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">हिंदी</text>
+        </g></a>
+        <a href="/circle-ci" target="_top" aria-label="CircleCI"><g id="node-right1" data-node-id="right1">
+          <rect x="732" y="266" width="156" height="52" rx="8" class="c-mask"/>
+          <rect x="732" y="266" width="156" height="52" rx="8" class="c-backend" stroke-width="1.5"/>
+          <text x="810" y="296" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">CircleCI</text>
+        </g></a>
+        <a href="/circle-ci" target="_top" aria-label="CircleCI: English"><g id="node-right1-0" data-node-id="right1-0">
+          <rect x="948" y="216" width="176" height="40" rx="8" class="c-mask"/>
+          <rect x="948" y="216" width="176" height="40" rx="8" class="c-external" stroke-width="1.5"/>
+          <text x="1036" y="240" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">English</text>
+        </g></a>
+        <a href="/circle-ci/hinglish" target="_top" aria-label="CircleCI: Hinglish"><g id="node-right1-1" data-node-id="right1-1">
+          <rect x="948" y="272" width="176" height="40" rx="8" class="c-mask"/>
+          <rect x="948" y="272" width="176" height="40" rx="8" class="c-external" stroke-width="1.5"/>
+          <text x="1036" y="296" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Hinglish</text>
+        </g></a>
+        <a href="/circle-ci/hi" target="_top" aria-label="CircleCI: हिंदी"><g id="node-right1-2" data-node-id="right1-2">
+          <rect x="948" y="328" width="176" height="40" rx="8" class="c-mask"/>
+          <rect x="948" y="328" width="176" height="40" rx="8" class="c-external" stroke-width="1.5"/>
+          <text x="1036" y="352" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">हिंदी</text>
+        </g></a>
+        <a href="/interview-questions/github-runners" target="_top" aria-label="Interview Questions"><g id="node-right2" data-node-id="right2">
+          <rect x="732" y="434" width="156" height="52" rx="8" class="c-mask"/>
+          <rect x="732" y="434" width="156" height="52" rx="8" class="c-frontend" stroke-width="1.5"/>
+          <text x="810" y="464" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Interview Questions</text>
+        </g></a>
+        <a href="/interview-questions/github-runners" target="_top" aria-label="Interview Questions: English"><g id="node-right2-0" data-node-id="right2-0">
+          <rect x="948" y="384" width="176" height="40" rx="8" class="c-mask"/>
+          <rect x="948" y="384" width="176" height="40" rx="8" class="c-external" stroke-width="1.5"/>
+          <text x="1036" y="408" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">English</text>
+        </g></a>
+        <a href="/interview-questions/github-runners-hinglish" target="_top" aria-label="Interview Questions: Hinglish"><g id="node-right2-1" data-node-id="right2-1">
+          <rect x="948" y="440" width="176" height="40" rx="8" class="c-mask"/>
+          <rect x="948" y="440" width="176" height="40" rx="8" class="c-external" stroke-width="1.5"/>
+          <text x="1036" y="464" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Hinglish</text>
+        </g></a>
+        <a href="/interview-questions/github-runners-hi" target="_top" aria-label="Interview Questions: हिंदी"><g id="node-right2-2" data-node-id="right2-2">
+          <rect x="948" y="496" width="176" height="40" rx="8" class="c-mask"/>
+          <rect x="948" y="496" width="176" height="40" rx="8" class="c-external" stroke-width="1.5"/>
+          <text x="1036" y="520" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">हिंदी</text>
+        </g></a>
+        <a href="/resources" target="_top" aria-label="Resources"><g id="node-right3" data-node-id="right3">
+          <rect x="732" y="546" width="156" height="52" rx="8" class="c-mask"/>
+          <rect x="732" y="546" width="156" height="52" rx="8" class="c-database" stroke-width="1.5"/>
+          <text x="810" y="576" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Resources</text>
+        </g></a>
+      </svg>
+

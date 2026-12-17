@@ -469,6 +469,20 @@ scrape_configs:
 
 When an alert fires, fix the issue and push. The pipeline runs again, which is the feedback loop in the diagram.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/feedback-loop-dark.svg">
+  <img src="../diagrams/svg/feedback-loop-light.svg" alt="CI/CD feedback loop: the eight stages from Code to Monitor in a circle, with Monitor leading back to Code">
+</picture>
+
+<details>
+<summary>Text version</summary>
+
+```
+Code → Source → Build & Test → Security → Package → Deploy → Serve → Monitor → (alert, fix, push again) → Code
+```
+
+</details>
+
 ---
 
 ## Setup Checklist

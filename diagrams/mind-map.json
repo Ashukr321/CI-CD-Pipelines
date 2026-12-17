@@ -1,0 +1,53 @@
+{
+  "type": "mind-map",
+  "title": "CI/CD Pipelines",
+  "left": [
+    {
+      "label": "Tools",
+      "color": "cloud",
+      "link": "/current-stable-cicd-tools",
+      "pages": {
+        "Overview": "/current-stable-cicd-tools/overview",
+        "Tools list": "/current-stable-cicd-tools",
+        "Integration Guide": "/current-stable-cicd-tools/integration-guide"
+      }
+    },
+    {
+      "label": "GitHub Runners",
+      "color": "frontend",
+      "link": "/github-runners",
+      "pages": { "English": "/github-runners", "Hinglish": "/github-runners/hinglish", "हिंदी": "/github-runners/hi" }
+    },
+    {
+      "label": "GitLab CI",
+      "color": "messagebus",
+      "link": "/gitlab-ci",
+      "pages": { "English": "/gitlab-ci", "Hinglish": "/gitlab-ci/hinglish", "हिंदी": "/gitlab-ci/hi" }
+    }
+  ],
+  "right": [
+    {
+      "label": "Jenkins",
+      "color": "security",
+      "link": "/jenkins",
+      "pages": { "English": "/jenkins", "Hinglish": "/jenkins/hinglish", "हिंदी": "/jenkins/hi" }
+    },
+    {
+      "label": "CircleCI",
+      "color": "backend",
+      "link": "/circle-ci",
+      "pages": { "English": "/circle-ci", "Hinglish": "/circle-ci/hinglish", "हिंदी": "/circle-ci/hi" }
+    },
+    {
+      "label": "Interview Questions",
+      "color": "frontend",
+      "link": "/interview-questions/github-runners",
+      "pages": {
+        "English": "/interview-questions/github-runners",
+        "Hinglish": "/interview-questions/github-runners-hinglish",
+        "हिंदी": "/interview-questions/github-runners-hi"
+      }
+    },
+    { "label": "Resources", "color": "database", "link": "/resources", "pages": {} }
+  ]
+}

@@ -42,6 +42,14 @@ Jenkins ko ek **robot worker** samjho jise aapne kaam pe rakha hai. Aap use ek t
 
 ## 3. Pipeline kaise chalti hai
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/jenkins-pipeline-dark.svg">
+  <img src="../diagrams/svg/jenkins-pipeline-light.svg" alt="Jenkins pipeline: git push webhook controller tak jaata hai, agent har branch pe Test aur Security chalata hai, phir sirf main pe Build & Push aur Deploy">
+</picture>
+
+<details>
+<summary>Text version</summary>
+
 ```
 git push ──webhook──► Jenkins controller ──► agent Jenkinsfile chalata hai
                                               │
@@ -52,6 +60,8 @@ git push ──webhook──► Jenkins controller ──► agent Jenkinsfile c
    └──────┘   └────────────────────┘   └──────────────────┘   └────────┘
    (har branch pe)                     (sirf main branch pe)
 ```
+
+</details>
 
 Agar koi stage fail hua, Jenkins ruk jaata hai aur build ko red mark karta hai. Aage ke stages nahi chalte.
 

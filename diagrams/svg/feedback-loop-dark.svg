@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Made with Archify (Apache-2.0), see LICENSE and NOTICE in this folder. -->
+<svg viewBox="0 0 740 640" data-reader-fit="intrinsic-height" data-lifecycle-layout="main-path-v3" role="img" lang="en" aria-labelledby="archify-diagram-title" data-preset="classic" data-quality-profile="standard" data-quality-gates="advisory" data-motion-choreography="walk" xmlns="http://www.w3.org/2000/svg" width="740" height="640" data-theme="dark" data-archify-bake="static">
+        <title id="archify-diagram-title">CI/CD feedback loop</title>
+        <style>
+svg { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Noto Sans Mono CJK SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', monospace; }
+.c-grid { stroke: #1e293b; fill: none; }
+.c-mask { fill: #0f172a; stroke: none; }
+.c-frontend { fill: rgba(8, 51, 68, 0.4); stroke: #22d3ee; }
+.t-primary { fill: #ffffff; }
+.t-edge-dashed { fill: #9d8df1; }
+svg[data-preset="classic"] .c-grid { stroke: transparent; }
+svg[data-preset="classic"][data-theme="dark"] [data-node-id] > rect:not(.c-mask) { filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35)); }
+svg[data-preset="classic"][data-theme="dark"] [data-edge-from] { stroke-linecap: round; stroke-linejoin: round; }
+.a-emphasis { stroke: #34d399; fill: none; }
+.a-dashed { stroke: #9d8df1; fill: none; stroke-dasharray: 4,4; }
+.m-default { fill: #94a3b8; }
+.m-emphasis { fill: #34d399; }
+.m-security { fill: #e28295; }
+.m-dashed { fill: #9d8df1; }
+svg [data-node-id] > .c-mask { fill-opacity: 1; }
+</style><rect class="archify-bake-background" x="0" y="0" width="740" height="640" fill="#020617"/>
+        <defs>
+          <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-default" />
+          </marker>
+          <marker id="arrowhead-emphasis" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-emphasis" />
+          </marker>
+          <marker id="arrowhead-security" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-security" />
+          </marker>
+          <marker id="arrowhead-dashed" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-dashed" />
+          </marker>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" class="c-grid" stroke-width="0.5"/>
+          </pattern>
+        </defs>
+<path data-edge-from="s0" d="M 452.2 83.9 A 250 250 0 0 1 507.1 110.9" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+<path data-edge-from="s1" d="M 574.1 175.7 A 250 250 0 0 1 617.9 287.6" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+<path data-edge-from="s2" d="M 617.9 352.4 A 250 250 0 0 1 574.1 464.3" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+<path data-edge-from="s3" d="M 507.1 529.1 A 250 250 0 0 1 452.2 556.1" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+<path data-edge-from="s4" d="M 287.8 556.1 A 250 250 0 0 1 232.9 529.1" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+<path data-edge-from="s5" d="M 165.9 464.3 A 250 250 0 0 1 122.1 352.4" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+<path data-edge-from="s6" d="M 122.1 287.6 A 250 250 0 0 1 165.9 175.7" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+<path data-edge-from="s7" d="M 232.9 110.9 A 250 250 0 0 1 287.8 83.9" class="a-dashed" stroke-width="1.8" marker-end="url(#arrowhead-dashed)"/>
+<g data-node-id="s0"><rect x="294.0" y="44.0" width="152" height="52" rx="8" class="c-mask"/><rect x="294.0" y="44.0" width="152" height="52" rx="8" class="c-frontend" stroke-width="1.5"/>
+<text x="370.0" y="75.0" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">1. Code</text></g>
+<g data-node-id="s1"><rect x="470.8" y="117.2" width="152" height="52" rx="8" class="c-mask"/><rect x="470.8" y="117.2" width="152" height="52" rx="8" class="c-frontend" stroke-width="1.5"/>
+<text x="546.8" y="148.2" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">2. Source</text></g>
+<g data-node-id="s2"><rect x="544.0" y="294.0" width="152" height="52" rx="8" class="c-mask"/><rect x="544.0" y="294.0" width="152" height="52" rx="8" class="c-frontend" stroke-width="1.5"/>
+<text x="620.0" y="325.0" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">3. Build &amp; Test</text></g>
+<g data-node-id="s3"><rect x="470.8" y="470.8" width="152" height="52" rx="8" class="c-mask"/><rect x="470.8" y="470.8" width="152" height="52" rx="8" class="c-frontend" stroke-width="1.5"/>
+<text x="546.8" y="501.8" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">4. Security</text></g>
+<g data-node-id="s4"><rect x="294.0" y="544.0" width="152" height="52" rx="8" class="c-mask"/><rect x="294.0" y="544.0" width="152" height="52" rx="8" class="c-frontend" stroke-width="1.5"/>
+<text x="370.0" y="575.0" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">5. Package</text></g>
+<g data-node-id="s5"><rect x="117.2" y="470.8" width="152" height="52" rx="8" class="c-mask"/><rect x="117.2" y="470.8" width="152" height="52" rx="8" class="c-frontend" stroke-width="1.5"/>
+<text x="193.2" y="501.8" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">6. Deploy</text></g>
+<g data-node-id="s6"><rect x="44.0" y="294.0" width="152" height="52" rx="8" class="c-mask"/><rect x="44.0" y="294.0" width="152" height="52" rx="8" class="c-frontend" stroke-width="1.5"/>
+<text x="120.0" y="325.0" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">7. Serve</text></g>
+<g data-node-id="s7"><rect x="117.2" y="117.2" width="152" height="52" rx="8" class="c-mask"/><rect x="117.2" y="117.2" width="152" height="52" rx="8" class="c-frontend" stroke-width="1.5"/>
+<text x="193.2" y="148.2" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">8. Monitor</text></g>
+<text x="370" y="316" class="t-primary" font-size="20" font-weight="700" text-anchor="middle">CI/CD feedback loop</text>
+<text x="370" y="342" class="t-edge-dashed" font-size="14" text-anchor="middle">alert, fix, push again</text>
+</svg>
+

@@ -1,0 +1,24 @@
+{
+  "type": "lifecycle",
+  "title": "CircleCI workflow",
+  "mainPath": ["push", "test", "build", "approve", "deploy"],
+  "states": [
+    { "id": "push", "type": "start", "label": "git push" },
+    { "id": "test", "type": "active", "label": "test", "sublabel": "in parallel", "tag": "every branch" },
+    { "id": "audit", "type": "active", "label": "audit", "sublabel": "in parallel", "tag": "every branch" },
+    { "id": "gitleaks", "type": "active", "label": "gitleaks", "sublabel": "in parallel", "tag": "every branch" },
+    { "id": "build", "type": "active", "label": "build", "sublabel": "docker, trivy, push", "tag": "main only" },
+    { "id": "approve", "type": "waiting", "label": "Approve", "sublabel": "button", "tag": "main only" },
+    { "id": "deploy", "type": "success", "label": "deploy", "sublabel": "ssh + curl", "tag": "main only" }
+  ],
+  "transitions": [
+    { "from": "push", "to": "test" },
+    { "from": "push", "to": "audit" },
+    { "from": "push", "to": "gitleaks" },
+    { "from": "test", "to": "build" },
+    { "from": "audit", "to": "build" },
+    { "from": "gitleaks", "to": "build" },
+    { "from": "build", "to": "approve" },
+    { "from": "approve", "to": "deploy" }
+  ]
+}

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Made with Archify (Apache-2.0), see LICENSE and NOTICE in this folder. -->
+<svg viewBox="0 0 1344 124" data-reader-fit="intrinsic-height" data-lifecycle-layout="main-path-v3" role="img" lang="en" aria-labelledby="archify-diagram-title" data-preset="classic" data-quality-profile="standard" data-quality-gates="advisory" data-motion-choreography="walk" xmlns="http://www.w3.org/2000/svg" width="1344" height="124" data-theme="light" data-archify-bake="static">
+        <title id="archify-diagram-title">Typical Node.js pipeline stack</title>
+        <style>
+svg { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Noto Sans Mono CJK SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', monospace; }
+.c-grid { stroke: #e9edf2; fill: none; }
+.c-mask { fill: #ffffff; stroke: none; }
+.c-frontend { fill: rgba(34, 211, 238, 0.15); stroke: #0891b2; }
+.c-backend { fill: rgba(52, 211, 153, 0.18); stroke: #059669; }
+.t-primary { fill: #111827; }
+.t-muted { fill: #5b6474; }
+svg[data-preset="classic"] .c-grid { stroke: transparent; }
+svg[data-preset="classic"][data-theme="light"] [data-node-id] > rect:not(.c-mask) { filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.045)) drop-shadow(0 6px 14px rgba(15, 23, 42, 0.055)); }
+svg[data-preset="classic"][data-theme="light"] [data-edge-from] { stroke-linecap: round; stroke-linejoin: round; }
+svg .semantic-sigil { fill: none; stroke: currentColor; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; opacity: 0.76; }
+svg .semantic-sigil > * { vector-effect: non-scaling-stroke; }
+svg .s-backend { color: #059669; }
+.a-emphasis { stroke: #059669; fill: none; }
+.m-default { fill: #64748b; }
+.m-emphasis { fill: #059669; }
+.m-security { fill: #b43b57; }
+.m-dashed { fill: #6d4fc2; }
+svg [data-node-id] > .c-mask { fill-opacity: 1; }
+</style><rect class="archify-bake-background" x="0" y="0" width="1344" height="124" fill="#f4f5f7"/>
+        <defs>
+          <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-default" />
+          </marker>
+          <marker id="arrowhead-emphasis" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-emphasis" />
+          </marker>
+          <marker id="arrowhead-security" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-security" />
+          </marker>
+          <marker id="arrowhead-dashed" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-dashed" />
+          </marker>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" class="c-grid" stroke-width="0.5"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#grid)" />
+        <g>
+          <path d="M 196 60 L 236 60" fill="none" stroke="#ffffff" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="git" d="M 196 60 L 236 60" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        </g>
+        <g>
+          <path d="M 376 60 L 416 60" fill="none" stroke="#ffffff" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="npm" d="M 376 60 L 416 60" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        </g>
+        <g>
+          <path d="M 556 60 L 596 60" fill="none" stroke="#ffffff" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="trivy" d="M 556 60 L 596 60" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        </g>
+        <g>
+          <path d="M 736 60 L 776 60" fill="none" stroke="#ffffff" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="docker" d="M 736 60 L 776 60" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        </g>
+        <g>
+          <path d="M 928 60 L 968 60" fill="none" stroke="#ffffff" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="vps" d="M 928 60 L 968 60" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        </g>
+        <g>
+          <path d="M 1108 60 L 1148 60" fill="none" stroke="#ffffff" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="nginx" d="M 1108 60 L 1148 60" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        </g>
+        <g id="node-git" data-node-id="git">
+          <rect x="56" y="28" width="140" height="64" rx="8" class="c-mask"/>
+          <rect x="56" y="28" width="140" height="64" rx="8" class="c-frontend" stroke-width="1.5"/>
+          <g aria-hidden="true"><circle cx="30" cy="60" r="4.5" style="fill: #059669"/><path d="M 34.5 60 L 49 60" class="a-emphasis" stroke-width="1.4"/><path d="M 48 56.5 L 55 60 L 48 63.5 Z" style="fill: #059669"/></g>
+          <text x="126" y="55" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Git</text>
+          <text x="126" y="73" class="t-muted" font-size="11" text-anchor="middle">GitHub Actions</text>
+        </g>
+        <g id="node-npm" data-node-id="npm">
+          <rect x="236" y="28" width="140" height="64" rx="8" class="c-mask"/>
+          <rect x="236" y="28" width="140" height="64" rx="8" class="c-frontend" stroke-width="1.5"/>
+          <text x="306" y="55" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">npm ci</text>
+          <text x="306" y="73" class="t-muted" font-size="11" text-anchor="middle">Jest + ESLint</text>
+        </g>
+        <g id="node-trivy" data-node-id="trivy">
+          <rect x="416" y="28" width="140" height="64" rx="8" class="c-mask"/>
+          <rect x="416" y="28" width="140" height="64" rx="8" class="c-frontend" stroke-width="1.5"/>
+          <text x="486" y="65" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Trivy</text>
+        </g>
+        <g id="node-docker" data-node-id="docker">
+          <rect x="596" y="28" width="140" height="64" rx="8" class="c-mask"/>
+          <rect x="596" y="28" width="140" height="64" rx="8" class="c-frontend" stroke-width="1.5"/>
+          <text x="666" y="55" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Docker</text>
+          <text x="666" y="73" class="t-muted" font-size="11" text-anchor="middle">GHCR / Docker Hub</text>
+        </g>
+        <g id="node-vps" data-node-id="vps">
+          <rect x="776" y="28" width="152" height="64" rx="8" class="c-mask"/>
+          <rect x="776" y="28" width="152" height="64" rx="8" class="c-frontend" stroke-width="1.5"/>
+          <text x="852" y="55" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">VPS</text>
+          <text x="852" y="73" class="t-muted" font-size="11" text-anchor="middle">Docker Compose / PM2</text>
+        </g>
+        <g id="node-nginx" data-node-id="nginx">
+          <rect x="968" y="28" width="140" height="64" rx="8" class="c-mask"/>
+          <rect x="968" y="28" width="140" height="64" rx="8" class="c-frontend" stroke-width="1.5"/>
+          <text x="1038" y="55" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Nginx</text>
+          <text x="1038" y="73" class="t-muted" font-size="11" text-anchor="middle">+ Certbot</text>
+        </g>
+        <g id="node-monitor" data-node-id="monitor">
+          <rect x="1148" y="28" width="140" height="64" rx="8" class="c-mask"/>
+          <rect x="1148" y="28" width="140" height="64" rx="8" class="c-backend" stroke-width="1.5"/>
+          <rect x="1151" y="31" width="134" height="58" rx="5" class="c-backend" style="fill: none" stroke-width="1"/>
+          <g aria-hidden="true" class="semantic-sigil s-backend" transform="translate(1154 34) scale(0.6875)">
+            <circle cx="8" cy="8" r="5.3"/>
+            <path d="m5.2 8 1.8 1.8 3.8-4"/>
+          </g>
+          <text x="1218" y="55" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Grafana</text>
+          <text x="1218" y="73" class="t-muted" font-size="11" text-anchor="middle">/ Uptime Kuma</text>
+        </g>
+      </svg>
+

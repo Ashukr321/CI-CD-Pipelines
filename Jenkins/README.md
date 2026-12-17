@@ -42,6 +42,14 @@ Think of Jenkins as a **robot worker** you hire. You give it a to-do list (the `
 
 ## 3. How the Pipeline Flows
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/jenkins-pipeline-dark.svg">
+  <img src="../diagrams/svg/jenkins-pipeline-light.svg" alt="Jenkins pipeline: a git push webhook reaches the controller, an agent runs Test and Security on every branch, then Build & Push and Deploy only on main">
+</picture>
+
+<details>
+<summary>Text version</summary>
+
 ```
 git push ──webhook──► Jenkins controller ──► agent runs the Jenkinsfile
                                               │
@@ -52,6 +60,8 @@ git push ──webhook──► Jenkins controller ──► agent runs the Jenk
    └──────┘   └────────────────────┘   └──────────────────┘   └────────┘
    (every branch)                      (only on main branch)
 ```
+
+</details>
 
 If a stage fails, Jenkins stops and marks the build red. Later stages do not run.
 

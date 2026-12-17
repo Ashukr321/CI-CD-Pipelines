@@ -43,6 +43,14 @@ Think of it like **renting a kitchen**: you bring the recipe (`config.yml`), Cir
 
 ## 3. How the Pipeline Flows
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/svg/circleci-workflow-dark.svg">
+  <img src="../diagrams/svg/circleci-workflow-light.svg" alt="CircleCI workflow: test, audit and gitleaks run in parallel on every branch; then build, Approve and deploy run only on main">
+</picture>
+
+<details>
+<summary>Text version</summary>
+
 ```
                  ┌──────────┐
             ┌──► │   test   │ ──┐
@@ -53,6 +61,8 @@ Think of it like **renting a kitchen**: you bring the recipe (`config.yml`), Cir
                  └──────────┘        push)
    (every branch, run in parallel)   (only on main branch)
 ```
+
+</details>
 
 - `test`, `audit`, and `gitleaks` start **at the same time**, so feedback is fast.
 - `build` waits for all three (`requires`).
